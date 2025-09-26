@@ -1,0 +1,122 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+interface PageProps {
+  pageNumber?: number;
+  children: React.ReactNode;
+  footnotes?: string[];
+  footnoteStart?: number;
+  useColumns?: boolean;
+}
+
+// Helper function to convert footnote text with markdown-style links to HTML
+const convertFootnoteToHtml = (text: string): string => {
+  // Convert <url> to <a href="url">url</a>
+  return text.replace(/<([^>]+)>/g, (match, url) => {
+    // Check if it's a URL (starts with http:// or https://)
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 underline">${url}</a>`;
+    }
+    // If it's not a URL, keep the original format
+    return match;
+  });
+};
+
+export const Page: React.FC<PageProps> = ({ pageNumber, children, footnotes, footnoteStart = 1, useColumns = true }) => {
+  const [footnoteHeight, setFootnoteHeight] = useState(24); // Default height for page number
+  const footnoteRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  
+  // Calculate footnote height after initial render and when content changes
+  useEffect(() => {
+    const calculateFootnoteHeight = () => {
+      if (footnoteRef.current) {
+        const height = footnoteRef.current.offsetHeight;
+        setFootnoteHeight(height > 0 ? height + 24 : 24); // Add margin for page number
+      }
+    };
+
+    // Initial calculation
+    calculateFootnoteHeight();
+
+    // Set up ResizeObserver for dynamic updates
+    if (typeof window !== 'undefined' && 'ResizeObserver' in window) {
+      const observer = new ResizeObserver(calculateFootnoteHeight);
+      if (footnoteRef.current) {
+        observer.observe(footnoteRef.current);
+      }
+      return () => observer.disconnect();
+    }
+  }, [footnotes]);
+
+  return (
+    <div
+      id={pageNumber ? `page-${pageNumber}` : undefined}
+      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm"
+      style={{
+        width: '794px', // A4 width at 96 DPI
+        height: '1123px', // Fixed A4 height at 96 DPI
+        pageBreakAfter: 'always',
+        pageBreakInside: 'avoid',
+        overflow: 'hidden' // Prevent content overflow
+      }}
+    >
+      {/* Content area with dynamic bottom padding */}
+      <div
+        ref={contentRef}
+        style={{
+          padding: '64px',
+          paddingBottom: `${footnoteHeight + 48}px`, // Add extra space for page number and buffer
+          minHeight: '100%',
+          maxHeight: '100%', // Prevent content from exceeding page height
+          overflow: 'hidden' // Prevent content overflow
+        }}
+        className="flex flex-col h-full"
+      >
+        <div 
+          className={`text-[13px] leading-relaxed flex-1 ${useColumns ? 'columns-2 gap-8 column-fill-auto' : ''}`}
+          style={{
+            // Prevent headings from being isolated at the bottom of a column/page
+            breakInside: 'avoid',
+            // Keep headings with their following content
+            pageBreakInside: 'avoid',
+            // Prevent content overflow
+            maxHeight: '100%',
+            overflow: 'hidden'
+          }}
+        >
+          {children}
+        </div>
+      </div>
+
+      {/* Footnotes section - positioned at bottom with proper spacing */}
+      {footnotes && footnotes.length > 0 && (
+        <div
+          ref={footnoteRef}
+          className="absolute left-6 right-6 text-xs text-gray-600 break-words overflow-wrap-anywhere leading-tight"
+          style={{
+            bottom: `${footnoteHeight + 24}px`, // Position above page number with proper spacing
+            maxHeight: '180px', // Reasonable max height
+            overflow: 'visible' // Allow footnotes to extend if needed
+          }}
+        >
+          <div className="border-t border-gray-300 pt-2">
+            {footnotes.map((note, index) => (
+              <div key={note} id={`footnote-${index + footnoteStart}`} className="mb-1 break-words overflow-wrap-anywhere page-break-inside-avoid">
+                <sup className="whitespace-nowrap text-[10px]">{index + footnoteStart}</sup>{' '}
+                <span
+                  className="break-words overflow-wrap-anywhere text-[10px]"
+                  dangerouslySetInnerHTML={{ __html: convertFootnoteToHtml(note) }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Page number at bottom center */}
+      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-sm text-gray-500 z-10">
+        {pageNumber}
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,120 @@
+Annotation Charts
+Area Charts
+Bar Charts
+Bubble Charts
+Calendar Charts
+Candlestick Charts
+Column Charts
+Combo Charts
+Diff Charts
+Donut Charts
+Gantt Charts
+Gauge Charts
+GeoCharts
+Histograms
+Intervals
+Line Charts
+Maps
+Org Charts
+Pie Charts
+Sankey Diagrams
+Scatter Charts
+Stepped Area Charts
+Table Charts
+Timelines
+Tree Map Charts
+Trendlines
+VegaChart
+Waterfall Charts
+Word Trees
+Examples
+LineChart
+SimpleLineChart
+TinyLineChart
+DashedLineChart
+VerticalLineChart
+BiaxialLineChart
+VerticalLineChartWithSpecifiedDomain
+LineChartConnectNulls
+LineChartWithXAxisPadding
+LineChartWithReferenceLines
+CustomizedDotLineChart
+CustomizedLabelLineChart
+SynchronizedLineChart
+HighlightAndZoomLineChart
+LineChartHasMultiSeries
+LineChartAxisInterval
+LineChartNegativeValuesWithReferenceLines
+AreaChart
+SimpleAreaChart
+StackedAreaChart
+AreaChartConnectNulls
+CardinalAreaChart
+PercentAreaChart
+SynchronizedAreaChart
+TinyAreaChart
+AreaChartFillByValue
+BarChart
+TinyBarChart
+SimpleBarChart
+StackedBarChart
+MixBarChart
+CustomShapeBarChart
+PositiveAndNegativeBarChart
+BrushBarChart
+BarChartWithCustomizedEvent
+BarChartWithMinHeight
+BarChartStackedBySign
+BiaxialBarChart
+BarChartHasBackground
+BarChartWithMultiXAxis
+BarChartNoPadding
+ComposedChart
+LineBarAreaComposedChart
+SameDataComposedChart
+VerticalComposedChart
+ComposedChartWithAxisLabels
+ScatterAndLineOfBestFit
+BandedChart
+ScatterChart
+SimpleScatterChart
+ThreeDimScatterChart
+JointLineScatterChart
+BubbleChart
+ScatterChartWithLabels
+MultipleYAxesScatterChart
+ScatterChartWithCells
+PieChart
+TwoLevelPieChart
+StraightAnglePieChart
+TwoSimplePieChart
+CustomActiveShapePieChart
+PieChartWithCustomizedLabel
+PieChartWithPaddingAngle
+PieChartWithNeedle
+RadarChart
+SimpleRadarChart
+SpecifiedDomainRadarChart
+RadialBarChart
+SimpleRadialBarChart
+TreeMap
+SimpleTreemap
+CustomContentTreemap
+Tooltip
+CustomContentOfTooltip
+Legend
+LegendEffectOpacity
+ResponsiveContainer
+AreaResponsiveContainer
+ComposedResponsiveContainer
+PieResponsiveContainer
+Area Charts
+Bar Charts
+Line Charts
+Pie Charts
+Radar Charts
+Radial Charts
+Tooltips
+
+
+use the shadcn chart style with proper ChartConfig, ChartContainer, and ChartTooltip.

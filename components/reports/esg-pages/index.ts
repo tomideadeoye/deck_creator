@@ -1,0 +1,14 @@
+export { ESGPage1 } from './ESGPage1';
+export { ESGPage2 } from './ESGPage2';
+export { ESGPage3 } from './ESGPage3';
+export { ESGPage4 } from './ESGPage4';
+export { ESGPage5 } from './ESGPage5';
+export { ESGPage6 } from './ESGPage6';
+export { ESGPage7 } from './ESGPage7';
+export { ESGPage8 } from './ESGPage8';
+export { ESGPage9 } from './ESGPage9';
+export { ESGPage10 } from './ESGPage10';
+export { ESGPage11 } from './ESGPage11';
+export { ESGPage12 } from './ESGPage12';
+export { ESGPage13 } from './ESGPage13';
+export { ESGPageTest } from './ESGPageTest';
