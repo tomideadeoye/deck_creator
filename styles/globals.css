@@ -881,3 +881,41 @@ body,
 .animate-ping {
   animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+/* PDF Report Styles */
+.pdf-container > div > div > div {
+  width: 794px !important;
+  height: 1123px !important;
+  page-break-after: always;
+  page-break-inside: avoid;
+  margin: 20px auto !important;
+  /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important; */
+  /* border: 1px solid #e5e7eb !important; */
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  /* .pdf-container,
+  .pdf-container * {
+    visibility: visible;
+  } */
+
+  .pdf-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 794px;
+  }
+
+  /* Ensure proper page breaks for print */
+  .pdf-container > div > div > div {
+    page-break-after: always;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+}

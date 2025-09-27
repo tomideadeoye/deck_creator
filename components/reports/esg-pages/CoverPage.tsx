@@ -14,9 +14,9 @@ export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
 
   return (
     <Page pageNumber={pageNumber} useColumns={false}>
-      <div className="relative w-full h-full flex flex-col justify-center items-center px-8">
+      <div className="relative w-full h-full flex flex-col justify-center items-center px-2">
         <Card className="w-full h-full bg-white/95 backdrop-blur-sm shadow-xl border-0">
-          <CardContent className="p-8 h-full flex flex-col justify-between">
+          <CardContent className="p-2 h-full flex flex-col justify-between">
             {/* Header */}
             <div className="text-center">
               <h1 className="text-3xl font-bold text-blue-600 mb-4 tracking-wide">
@@ -33,7 +33,7 @@ export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
             </div>
 
             {/* Cover Image */}
-            <div className="w-full flex-grow mb-8 flex items-center justify-center">
+            <div className="w-full flex-grow mb-2 flex items-center justify-center">
               <img 
                 src="/bridgin_financing_gap/sme.png" 
                 alt="SME Financing Gap" 
@@ -44,12 +44,12 @@ export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
             {/* Authors and Footer */}
             <div>
               {/* Authors */}
-              <div className="text-center mb-8">
+              <div className="text-center mb-2">
                 <h3 className="text-lg font-medium text-gray-700 mb-4">Prepared by:</h3>
                 <div className="flex flex-wrap justify-center gap-3">
                   {contacts.map((contact: Contact) => (
                     <div key={contact.email} className="flex items-center">
-                      <Avatar className="w-6 h-6 mr-2 ring-1 ring-blue-200">
+                      <Avatar className="w-7 h-7 mr-2 ring-1 ring-blue-200">
                         <AvatarImage src={contact.image} alt={contact.name} />
                         <AvatarFallback className="bg-gradient-to-br from-blue-400 to-blue-600 text-white text-xs font-semibold">
                           {contact.name.split(' ').map((n: string) => n[0]).join('')}

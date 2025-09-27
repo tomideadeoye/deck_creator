@@ -2,11 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 
 interface HybridPageProps {
   pageNumber?: number;
-  htmlContent: string;
+  htmlContent?: string;
+  children?: React.ReactNode;
   components: Record<string, React.ReactNode>;
   footnotes?: string[];
   footnoteStart?: number;
   useColumns?: boolean;
+  width?: number;
+  height?: number;
 }
 
 // Helper function to convert footnote text with markdown-style links to HTML
@@ -22,13 +25,16 @@ const convertFootnoteToHtml = (text: string): string => {
   });
 };
 
-export const HybridPage: React.FC<HybridPageProps> = ({ 
-  pageNumber, 
-  htmlContent, 
+export const HybridPage: React.FC<HybridPageProps> = ({
+  pageNumber,
+  htmlContent,
+  children,
   components,
-  footnotes, 
-  footnoteStart = 1, 
-  useColumns = true 
+  footnotes,
+  footnoteStart = 1,
+  useColumns = true,
+  width = 794,
+  height = 1123
 }) => {
   const [footnoteHeight, setFootnoteHeight] = useState(24); // Default height for page number
   const footnoteRef = useRef<HTMLDivElement>(null);
@@ -61,8 +67,8 @@ export const HybridPage: React.FC<HybridPageProps> = ({
       id={pageNumber ? `page-${pageNumber}` : undefined}
       className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm"
       style={{
-        width: '794px', // A4 width at 96 DPI
-        height: '1123px', // Fixed A4 height at 96 DPI
+        width: `${width}px`, // Configurable width
+        height: `${height}px`, // Configurable height
         pageBreakAfter: 'always',
         pageBreakInside: 'avoid',
         overflow: 'hidden' // Prevent content overflow
@@ -92,9 +98,13 @@ export const HybridPage: React.FC<HybridPageProps> = ({
             overflow: 'hidden'
           }}
         >
-          {/* Render HTML content */}
-          <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
-          
+          {/* Render content - either HTML string or React children */}
+          {htmlContent ? (
+            <div dangerouslySetInnerHTML={{ __html: htmlContent! }} />
+          ) : (
+            children
+          )}
+
           {/* Render React components */}
           {Object.entries(components).map(([key, component]) => (
             <div key={key}>{component}</div>

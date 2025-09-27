@@ -6,6 +6,8 @@ interface PageProps {
   footnotes?: string[];
   footnoteStart?: number;
   useColumns?: boolean;
+  width?: number;
+  height?: number;
 }
 
 // Helper function to convert footnote text with markdown-style links to HTML
@@ -21,7 +23,15 @@ const convertFootnoteToHtml = (text: string): string => {
   });
 };
 
-export const Page: React.FC<PageProps> = ({ pageNumber, children, footnotes, footnoteStart = 1, useColumns = true }) => {
+export const Page: React.FC<PageProps> = ({
+  pageNumber,
+  children,
+  footnotes,
+  footnoteStart = 1,
+  useColumns = true,
+  width = 794,
+  height = 1123
+}) => {
   const [footnoteHeight, setFootnoteHeight] = useState(24); // Default height for page number
   const footnoteRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -53,8 +63,8 @@ export const Page: React.FC<PageProps> = ({ pageNumber, children, footnotes, foo
       id={pageNumber ? `page-${pageNumber}` : undefined}
       className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm"
       style={{
-        width: '794px', // A4 width at 96 DPI
-        height: '1123px', // Fixed A4 height at 96 DPI
+        width: `${width}px`, // Configurable width
+        height: `${height}px`, // Configurable height
         pageBreakAfter: 'always',
         pageBreakInside: 'avoid',
         overflow: 'hidden' // Prevent content overflow
