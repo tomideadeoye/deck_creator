@@ -1,5 +1,5 @@
 import React from 'react';
-import { Page } from '../Page';
+import { HybridPage } from '../HybridPage';
 import { Avatar, AvatarImage, AvatarFallback } from '../../ui/Avatar';
 import { ModernCard, ModernCardContent } from '../../ui/modern-card';
 import { reportData } from '../../../data';
@@ -20,8 +20,8 @@ export const Endpage: React.FC<EndpageProps> = ({ pageNumber }) => {
   const contacts = reportData.contacts || [];
 
   return (
-    <Page pageNumber={pageNumber} useColumns={false}>
-      <div className="relative h-full bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl flex flex-col">
+    <HybridPage pageNumber={pageNumber} useColumns={false} components={{}}>
+      <div className="relative h-full bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl flex flex-col p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-6 border-b border-gray-200 pb-4 flex-shrink-0">
           <h1 className="text-blue-600 text-base font-semibold tracking-wide uppercase">Bridging the Financing Divide</h1>
@@ -126,6 +126,6 @@ export const Endpage: React.FC<EndpageProps> = ({ pageNumber }) => {
           <div className="absolute inset-0 bg-blue-500 opacity-30 rounded-lg"></div>
         </div>
       </div>
-    </Page>
+    </HybridPage>
   );
 };

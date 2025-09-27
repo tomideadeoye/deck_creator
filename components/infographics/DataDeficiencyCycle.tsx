@@ -2,9 +2,11 @@ import React from 'react';
 import { RefreshCw } from 'lucide-react';
 import { InfographicContainer, KeyInsight } from './helpers';
 
-export const DataDeficiencyCycle: React.FC = () => (
-  <InfographicContainer title="The Vicious Cycle of Data Deficiency">
-    <div className="relative w-48 h-48 mx-auto">
+export const DataDeficiencyCycle: React.FC = () => (<>
+  <InfographicContainer title="The Vicious Cycle of Data Deficiency"
+    className='flex flex-col gap-8 h-[33vh]'
+    >
+    <div className="relative w-48 h-48 mx-auto ">
       <div className="absolute inset-0 border-4 border-dashed border-[#c4c1c1] rounded-full animate-spin [animation-duration:20s]"></div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-10 text-center">
         <p className="font-bold text-[#002060] text-xs">1. Data Gaps</p>
@@ -26,6 +28,7 @@ export const DataDeficiencyCycle: React.FC = () => (
         <RefreshCw size={20} className="text-[#0099ce]" />
       </div>
     </div>
-    <KeyInsight text="Breaking this self-reinforcing cycle requires an external intervention focused on providing foundational data infrastructure and literacy." />
-  </InfographicContainer>
+   
+  </InfographicContainer> <KeyInsight text="Breaking this self-reinforcing cycle requires an external intervention focused on providing foundational data infrastructure and literacy." />
+  </>
 );

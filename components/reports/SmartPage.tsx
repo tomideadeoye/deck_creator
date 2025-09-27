@@ -73,12 +73,14 @@ export const SmartPage: React.FC<SmartPageProps> = ({
     <div
       ref={pageRef}
       id={pageNumber ? `page-${pageNumber}` : undefined}
-      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm page-container"
+      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm page-container select-text cursor-text"
       style={{
         width: `${PAGE_WIDTH}px`,
         minHeight: `${PAGE_HEIGHT}px`,
         pageBreakAfter: 'always',
-        pageBreakInside: 'avoid'
+        pageBreakInside: 'avoid',
+        userSelect: 'text',
+        WebkitUserSelect: 'text'
       }}
     >
       {/* Content area with dynamic bottom padding */}

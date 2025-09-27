@@ -1,5 +1,5 @@
 import React from 'react';
-import { Page } from '../Page';
+import { HybridPage } from '../HybridPage';
 
 interface ESGAppendixProps {
   pageNumber?: number;
@@ -7,7 +7,7 @@ interface ESGAppendixProps {
 
 export const ESGAppendix: React.FC<ESGAppendixProps> = ({ pageNumber }) => {
   return (
-    <Page pageNumber={pageNumber}>
+    <HybridPage pageNumber={pageNumber} components={{}}>
       <div className="h-full bg-white">
         {/* Header */}
         <div className="text-center pt-16 pb-8">
@@ -53,6 +53,6 @@ export const ESGAppendix: React.FC<ESGAppendixProps> = ({ pageNumber }) => {
           <p className="text-sm text-gray-400">ESG Finance Research Report - Appendix</p>
         </div>
       </div>
-    </Page>
+    </HybridPage>
   );
 };

@@ -1,10 +1,13 @@
 import React from 'react';
-import { ReactPaginatedContent } from '../AdvancedPaginatedContent';
+import { HybridPage } from '../HybridPage';
 
 interface ESGPage9Props {
   pageNumber?: number;
   footnoteStart?: number;
   footnotes?: string[];
+  width?: number;
+  height?: number;
+  showFootnotes?: boolean;
 }
 
 const defaultFootnotes = [
@@ -17,55 +20,169 @@ const defaultFootnotes = [
   'See paragraph 86 of the EBA Report.'
 ];
 
-export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart, footnotes = defaultFootnotes }) => {
+export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   const footnoteLink = (num: number) => `#footnote-${num}`;
+  const footnoteIndex = (index: number) => footnoteStart + index - 1;
 
   return (
-    <ReactPaginatedContent
-      pageNumberStart={pageNumber}
-      footnoteStart={footnoteStart}
-      footnotes={footnotes}
-    >
-      <h3 className="text-lg font-semibold mb-3 text-blue-400">Sustainability (ESG) Risks and Management Considerations for the Supply Side</h3>
-      
-      <p className="mb-4">
-        For FIs, sustainability risks are not abstract concerns but material financial risks that directly affect credit quality, solvency, and long-term profitability. Sustainability risks (or ESG risks) arise when environmental, social, or governance factors negatively affect the financial performance of counterparties, whether corporate borrowers, sovereigns, or individuals, and, through them, the balance sheets of financing institutions<sup><a href={footnoteLink(29)} className="text-blue-600 hover:text-blue-800">29</a></sup>.
-      </p>
-      
-      <h4 className="font-semibold mb-2">Transmission Channels and Risk Drivers of ESG Risk</h4>
-      
-      <p className="mb-4">
-        ESG risks typically materialise through established financial risk categories: credit, market, liquidity, operational, and reputational risk. The impacts are transmitted to FIs via their borrowers, clients, and invested assets<sup><a href={footnoteLink(30)} className="text-blue-600 hover:text-blue-800">30</a></sup> through channels such as: (a) reduced profitability and cashflow of counterparties; (b) declining collateral and asset values (e.g., real estate, stranded assets); (c) deterioration of asset performance; (d) increased compliance and legal costs; and (e) loss of customer and investor confidence (reputational damage)<sup><a href={footnoteLink(31)} className="text-blue-600 hover:text-blue-800">31</a></sup>.
-      </p>
-      
-      {/* Added image showing pillars of ESG risk drivers */}
-      <div className="my-6 flex justify-center">
-        <img 
-          src="/bridgin_financing_gap/Screenshot 2025-09-26 at 09.45.33.png" 
-          alt="Pillars of ESG Risk Drivers" 
-          className="max-w-full h-auto rounded-lg shadow-md"
-        />
-      </div>
-      
-      <h4 className="font-semibold mb-2">Environmental Risk Drivers</h4>
-      
-      <p className="mb-4">
-        Environmental risks arise from both physical risks (direct consequences of climate change and environmental degradation) and transition risks (shifts in policy, technology, or market behaviour during the transition to a sustainable economy)<sup><a href={footnoteLink(32)} className="text-blue-600 hover:text-blue-800">32</a></sup>.
-      </p>
-      
-      <ul className="list-disc pl-6 mb-4">
-        <li className="mb-2"><strong>Physical risks:</strong> Floods, droughts, and pollution can reduce counterparties' productivity and profitability. For example, a borrower in the agricultural sector affected by oil spill contamination may face declining yields, higher default probability, and greater credit risk for the lending FI.</li>
-        <li><strong>Transition risks:</strong> Policy shifts such as carbon taxes or stricter environmental regulations can erode profitability for carbon-intensive businesses. Technological change and consumer preference shifts (e.g., away from fossil fuels) can lower the value of collateral and lead to stranded assets<sup><a href={footnoteLink(33)} className="text-blue-600 hover:text-blue-800">33</a></sup>.</li>
-      </ul>
-      
-      <h4 className="font-semibold mb-2">Social Risk Drivers</h4>
-      
-      <p className="mb-4">
-        Social risks stem from how counterparties manage relationships with their workforce, communities, and consumers<sup><a href={footnoteLink(34)} className="text-blue-600 hover:text-blue-800">34</a></sup>. Key issues include labour rights, diversity and inclusion, working conditions, and access to essential services<sup><a href={footnoteLink(35)} className="text-blue-600 hover:text-blue-800">35</a></sup>. Further, violations of labour rights or community relations can trigger litigation, reputational damage, or operational disruption. For instance, the COVID-19 pandemic illustrated how systemic social shocks affect creditworthiness: widespread lockdowns reduced SME revenues, raised unemployment, and increased credit risks across bank portfolios. For Nigerian SMEs, these risks are magnified given limited resilience and weaker labour protections.
-      </p>
-    </ReactPaginatedContent>
-  );
+		<HybridPage
+			pageNumber={pageNumber}
+			footnotes={showFootnotes ? footnotes : undefined}
+			footnoteStart={footnoteStart}
+			components={{}}
+			width={width}
+			height={height}
+		>
+			<h3 className="text-lg font-semibold mb-3 text-blue-400">
+				Sustainability (ESG) Risks and Management Considerations for the Supply
+				Side
+			</h3>
+
+			<p className="mb-4">
+				For FIs, sustainability risks are not abstract concerns but material
+				financial risks that directly affect credit quality, solvency, and
+				long-term profitability. Sustainability risks (or ESG risks) arise when
+				environmental, social, or governance factors negatively affect the
+				financial performance of counterparties, whether corporate borrowers,
+				sovereigns, or individuals, and, through them, the balance sheets of
+				financing institutions
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(1))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(1)}
+					</a>
+				</sup>
+				.
+			</p>
+
+			<h4 className="font-semibold mb-2">
+				Transmission Channels and Risk Drivers of ESG Risk
+			</h4>
+
+			<p className="mb-4">
+				ESG risks typically materialise through established financial risk
+				categories: credit, market, liquidity, operational, and reputational
+				risk. The impacts are transmitted to FIs via their borrowers, clients,
+				and invested assets
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(2))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(2)}
+					</a>
+				</sup>{" "}
+				through channels such as: (a) reduced profitability and cashflow of
+				counterparties; (b) declining collateral and asset values (e.g., real
+				estate, stranded assets); (c) deterioration of asset performance; (d)
+				increased compliance and legal costs; and (e) loss of customer and
+				investor confidence (reputational damage)
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(3))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(3)}
+					</a>
+				</sup>
+				.
+			</p>
+
+			{/* Added image showing pillars of ESG risk drivers */}
+			<div className="my-6 flex justify-center">
+				<img
+					src="/bridgin_financing_gap/three_pillars_of_esg_risk.png"
+					alt="Pillars of ESG Risk Drivers"
+					className="max-w-full h-auto rounded-lg shadow-md"
+				/>
+			</div>
+			<div className="my-6 flex justify-center">
+				<img
+					src="/bridgin_financing_gap/litigation_risk_theme.png"
+					alt="Governance Challenges and Opportunities"
+					className="max-w-full h-auto rounded-lg shadow-md"
+				/>
+			</div>
+
+			<h4 className="font-semibold mb-2">Environmental Risk Drivers</h4>
+
+			<p className="mb-4">
+				Environmental risks arise from both physical risks (direct consequences
+				of climate change and environmental degradation) and transition risks
+				(shifts in policy, technology, or market behaviour during the transition
+				to a sustainable economy)
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(4))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(4)}
+					</a>
+				</sup>
+				.
+			</p>
+
+			<ul className="list-disc pl-6 mb-4">
+				<li className="mb-2">
+					<strong>Physical risks:</strong> Floods, droughts, and pollution can
+					reduce counterparties' productivity and profitability. For example, a
+					borrower in the agricultural sector affected by oil spill
+					contamination may face declining yields, higher default probability,
+					and greater credit risk for the lending FI.
+				</li>
+				<li>
+					<strong>Transition risks:</strong> Policy shifts such as carbon taxes
+					or stricter environmental regulations can erode profitability for
+					carbon-intensive businesses. Technological change and consumer
+					preference shifts (e.g., away from fossil fuels) can lower the value
+					of collateral and lead to stranded assets
+					<sup>
+						<a
+							href={footnoteLink(footnoteIndex(5))}
+							className="text-blue-600 hover:text-blue-800"
+						>
+							{footnoteIndex(5)}
+						</a>
+					</sup>
+					.
+				</li>
+			</ul>
+
+			<h4 className="font-semibold mb-2">Social Risk Drivers</h4>
+
+			<p className="mb-4">
+				Social risks stem from how counterparties manage relationships with
+				their workforce, communities, and consumers
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(6))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(6)}
+					</a>
+				</sup>
+				. Key issues include labour rights, diversity and inclusion, working
+				conditions, and access to essential services
+				<sup>
+					<a
+						href={footnoteLink(footnoteIndex(7))}
+						className="text-blue-600 hover:text-blue-800"
+					>
+						{footnoteIndex(7)}
+					</a>
+				</sup>
+				. Further, violations of labour rights or community relations can
+				trigger litigation, reputational damage, or operational disruption. For
+				instance, the COVID-19 pandemic illustrated how systemic social shocks
+				affect creditworthiness: widespread lockdowns reduced SME revenues,
+				raised unemployment, and increased credit risks across bank portfolios.
+				For Nigerian SMEs, these risks are magnified given limited resilience
+				and weaker labour protections.
+			</p>
+		</HybridPage>
+	);
 };
 
 export { defaultFootnotes };
-

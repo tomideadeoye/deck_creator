@@ -78,12 +78,14 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({
     <div
       ref={pageRef}
       id={pageNumber ? `page-${pageNumber}` : undefined}
-      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm"
+      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm select-text cursor-text"
       style={{
         width: `${PAGE_WIDTH}px`,
         minHeight: `${PAGE_HEIGHT}px`,
         pageBreakAfter: 'always',
-        pageBreakInside: 'avoid'
+        pageBreakInside: 'avoid',
+        userSelect: 'text',
+        WebkitUserSelect: 'text'
       }}
     >
       {/* Content area with dynamic height calculation */}
@@ -102,7 +104,7 @@ export const DynamicPage: React.FC<DynamicPageProps> = ({
           style={{
             // This ensures content doesn't overflow into footnote area
             maxHeight: `${availableContentHeight}px`,
-            overflow: 'hidden'
+            overflow: 'visible'
           }}
         >
           {children}

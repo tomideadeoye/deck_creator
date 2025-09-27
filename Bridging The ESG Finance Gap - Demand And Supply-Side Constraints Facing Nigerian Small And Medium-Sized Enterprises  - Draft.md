@@ -121,7 +121,7 @@ Governance factors affect the transparency, integrity, and long-term sustainabil
 
 **Litigation (Liability) Risk**
 
-Litigation risk cuts across environmental, social, and governance issues. Counterparties may face lawsuits for environmental damage, discriminatory labour practices, corruption, or regulatory breaches. Such claims can impair counterparties’ financial performance, reduce their ability to repay, and create direct financial and reputational exposure for FIs.
+ risk cuts across environmental, social, and governance issues. Counterparties may face lawsuits for environmental damage, discriminatory labour practices, corruption, or regulatory breaches. Such claims can impair counterparties’ financial performance, reduce their ability to repay, and create direct financial and reputational exposure for FIs.
 
 **FI Risk Management Obligations**
 

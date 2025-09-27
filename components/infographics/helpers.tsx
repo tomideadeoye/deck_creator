@@ -1,21 +1,28 @@
 import React from 'react';
 
-// Helper Components for Infographics
-
 export const InfographicContainer: React.FC<{
+	title: string;
+	children: React.ReactNode;
+	className?: string;
+}> = ({ title, children, className = '', ...props }) => (
+	<div className={`flex-col bg-white rounded-2xl shadow-lg p-1 mb-2 text-wrap items-center ${className}`} {...props}>
+		<ChartHeader title={title}></ChartHeader>
+		{children}
+	</div>
+);
+
+export const ChartHeader: React.FC<{
   title: string;
-  children: React.ReactNode;
-}> = ({ title, children }) => (
-  <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-10 mb-16">
-    <h2 className="text-lg font-bold text-[#002060] text-center mb-8">{title}</h2>
-    {children}
+}> = ({ title }) => (
+  <div className="flex-col items-center my-4 text-center">
+    <h3 className="text-lg font-bold text-[#3b82f6]">{title}</h3>
   </div>
 );
 
 export const KeyInsight: React.FC<{
   text: string;
 }> = ({ text }) => (
-  <div className="mt-10 p-4 bg-[#f0f8ff] border-l-4 border-[#0099ce] rounded-r-lg w-full">
+  <div className="mt-10 p-4 bg-[#f0f8ff] border-l-4 border-[#3b82f6] rounded-r-lg w-full">
     <p className="text-xs text-[#002060] w-full">
       <strong className="font-bold">Key Insight:</strong> {text}
     </p>

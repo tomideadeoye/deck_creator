@@ -1,5 +1,5 @@
 import React from 'react';
-import { Page } from '../Page';
+import { HybridPage } from '../HybridPage';
 import {
   Table,
   TableBody,
@@ -16,21 +16,22 @@ interface TOCItem {
 
 const tableOfContents: TOCItem[] = [
   { title: 'Introduction', page: 3 },
-  { title: 'The SME-ESG Finance Gap', page: 4 },
-  { title: 'Demand-Side Challenges', page: 5 },
   { title: 'Internal Barriers - Limited Awareness', page: 6 },
   { title: 'Internal Barriers - Poor Reporting Capacity', page: 7 },
   { title: 'Internal Barriers - Limited Staff and Tools', page: 8 },
   { title: 'Internal Barriers - High Uncertainty', page: 9 },
   { title: 'Internal Barriers - Short-term Survival Focus', page: 10 },
-  { title: 'External Barriers - Weak ESG Ecosystem', page: 11 },
-  { title: 'External Barriers - Sparse Incentives', page: 12 },
-  { title: 'External Barriers - Fragmented Information', page: 13 },
-  { title: 'Supply-Side Challenges', page: 14 },
-  { title: 'Sustainability Risks and Management', page: 15 },
-  { title: 'Environmental Risk Drivers', page: 16 },
-  { title: 'Social Risk Drivers', page: 17 },
-  { title: 'Contact Information', page: 18 },
+  { title: 'External Barriers', page: 11 },
+  { title: 'ESG Supply Side Analysis', page: 12 },
+  { title: 'Governance: Demand-Side and Supply-Side Barriers', page: 13 },
+  { title: 'Industrialization and ESG Integration', page: 14 },
+  { title: 'Sustainability (ESG) Risks and Management Considerations', page: 15 },
+  { title: 'FIs Treatment of Financial Risk Categories', page: 16 },
+  { title: 'Sustainability Disclosures for the Financial Services Sector', page: 17 },
+  { title: 'Conclusion', page: 18 },
+  { title: 'Endnotes', page: 19 },
+  { title: 'Appendix', page: 21 },
+  { title: 'Contact Information', page: 22 },
 ];
 
 interface TableOfContentsProps {
@@ -39,7 +40,11 @@ interface TableOfContentsProps {
 
 export const TableOfContents: React.FC<TableOfContentsProps> = ({ pageNumber }) => {
   return (
-    <Page pageNumber={pageNumber} useColumns={false}>
+    <HybridPage
+      pageNumber={pageNumber}
+      useColumns={false}
+      components={{}} // Empty components object for TableOfContents
+    >
       <div className="h-full bg-white">
         {/* Header */}
         <div className="text-center pt-16 pb-8">
@@ -81,11 +86,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({ pageNumber }) 
           </Table>
         </div>
 
-        {/* Footer */}
-        <div className="text-center pb-8">
-          <p className="text-sm text-gray-400">ESG Finance Research Report</p>
-        </div>
+    
       </div>
-    </Page>
+    </HybridPage>
   );
 };

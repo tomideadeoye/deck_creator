@@ -5,50 +5,10 @@ import {
   XCircle, Link, FileText, BarChart
 } from 'lucide-react';
 import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, LineChart, Line, Treemap } from 'recharts';
+import { ChartHeader } from 'components/infographics/helpers';
 
-const ESGDashboard = () => {
-  const [activeSection, setActiveSection] = useState('introduction');
-
-  const sections = [
-    { id: 'introduction', label: 'Introduction', icon: FileText },
-    { id: 'demand-side', label: 'Demand Side', icon: Building },
-    { id: 'supply-side', label: 'Supply Side', icon: Building2 },
-    { id: 'advanced-analytics', label: 'Advanced Analytics', icon: BarChart },
-    { id: 'conclusion', label: 'Conclusion', icon: Target }
-  ];
-
-  return (
-    <div className="esg-dashboard">
-      <header className="dashboard-header">
-        <h1>BRIDGING THE ESG FINANCE GAP</h1>
-        <p>Demand and Supply-Side Constraints Facing Nigerian SMEs</p>
-      </header>
-
-      <nav className="dashboard-nav">
-        {sections.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            className={`nav-item ${activeSection === id ? 'active' : ''}`}
-            onClick={() => setActiveSection(id)}
-          >
-            <Icon size={20} />
-            <span>{label}</span>
-          </button>
-        ))}
-      </nav>
-
-      <main className="dashboard-content">
-        {activeSection === 'introduction' && <IntroductionSection />}
-        {activeSection === 'demand-side' && <DemandSideSection />}
-        {activeSection === 'supply-side' && <SupplySideSection />}
-        {activeSection === 'advanced-analytics' && <AdvancedAnalyticsSection />}
-        {activeSection === 'conclusion' && <ConclusionSection />}
-      </main>
-    </div>
-  );
-};
-
-const IntroductionSection = () => {
+// Export all section components
+export const IntroductionSection = () => {
   const smeData = [
     { name: 'Businesses', value: 96, color: '#3B82F6' },
     { name: 'GDP Contribution', value: 48, color: '#10B981' },
@@ -62,57 +22,147 @@ const IntroductionSection = () => {
   ];
 
   return (
-    <div className="section introduction">
-      <div className="stats-grid">
-        {smeData.map((item) => (
-          <div key={item.name} className="stat-card">
-            <div className="stat-icon">
-              <TrendingUp size={24} />
-            </div>
-            <div className="stat-value">{item.value}%</div>
-            <div className="stat-label">{item.name}</div>
-          </div>
-        ))}
-      </div>
+		<div className="section introduction">
+			<div className="chart-container">
+				<ChartHeader title="Nigerian SME Dominance" />
 
-      <div className="chart-container">
-        <h3>Nigerian SME Dominance</h3>
-        <div className="donut-charts">
-          {smeData.map((item) => (
-            <div key={item.name} className="donut-chart">
-              <svg width="120" height="120" viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="#e0e0e0" strokeWidth="10"/>
-                <circle cx="60" cy="60" r="50" fill="none" stroke={item.color} strokeWidth="10"
-                  strokeDasharray={`${item.value * 3.14} ${(100 - item.value) * 3.14}`}
-                  transform="rotate(-90 60 60)"/>
-                <text x="60" y="60" textAnchor="middle" dy="7" fontSize="20" fontWeight="bold">
-                  {item.value}%
-                </text>
-              </svg>
-              <div className="donut-label">{item.name}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+				<div className="donut-charts">
+					{smeData.map((item) => (
+						<div key={item.name} className="donut-chart">
+							<svg height="70" viewBox="0 0 120 120">
+								<circle
+									cx="60"
+									cy="60"
+									r="50"
+									fill="none"
+									stroke="#e0e0e0"
+									strokeWidth="10"
+								/>
+								<circle
+									cx="60"
+									cy="60"
+									r="50"
+									fill="none"
+									stroke={item.color}
+									strokeWidth="10"
+									strokeDasharray={`${item.value * 3.14} ${
+										(100 - item.value) * 3.14
+									}`}
+									transform="rotate(-90 60 60)"
+								/>
+								<text
+									x="60"
+									y="60"
+									textAnchor="middle"
+									dy="7"
+									fontSize="20"
+									fontWeight="bold"
+								>
+									{item.value}%
+								</text>
+							</svg>
+							<div className="donut-label">{item.name}</div>
+						</div>
+					))}
+				</div>
+			</div>
 
-      <div className="comparison-chart">
-        <h3>Global SME Comparison</h3>
-        <ResponsiveContainer width="100%" height={300}>
-          <RechartsBarChart data={globalComparison}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="region" />
-            <YAxis />
-            <Tooltip />
-            <Bar dataKey="businesses" fill="#3B82F6" name="Businesses (%)" />
-            <Bar dataKey="employment" fill="#10B981" name="Employment (%)" />
-          </RechartsBarChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
-  );
+			<div className="comparison-chart">
+				<ChartHeader title="Global SME Comparison" />
+				<ResponsiveContainer width="100%" height={200}>
+					<RechartsBarChart data={globalComparison}>
+						<CartesianGrid strokeDasharray="3 3" />
+						<XAxis dataKey="region" />
+						<YAxis domain={[0, 100]} />
+						<Tooltip formatter={(value) => [`${value}%`, "Percentage"]} />
+						<Bar dataKey="businesses" fill="#3B82F6" name="Businesses (%)">
+							{globalComparison.map((entry, index) => (
+								<text
+									key={`businesses-${index}`}
+									x={
+										index * (100 / globalComparison.length) +
+										50 / globalComparison.length
+									}
+									y={100 - entry.businesses - 5}
+									textAnchor="middle"
+									fill="#3B82F6"
+									fontSize={12}
+									fontWeight="bold"
+								>
+									{entry.businesses}%
+								</text>
+							))}
+						</Bar>
+						<Bar dataKey="employment" fill="#10B981" name="Employment (%)">
+							{globalComparison.map((entry, index) => (
+								<text
+									key={`employment-${index}`}
+									x={
+										index * (100 / globalComparison.length) +
+										50 / globalComparison.length
+									}
+									y={100 - entry.employment - 5}
+									textAnchor="middle"
+									fill="#10B981"
+									fontSize={12}
+									fontWeight="bold"
+								>
+									{entry.employment}%
+								</text>
+							))}
+						</Bar>
+					</RechartsBarChart>
+				</ResponsiveContainer>
+				{/* Static Legend for PDF Export */}
+				<div className="flex justify-center mt-4 space-x-2">
+					<div className="flex items-center">
+						<div className="w-4 h-4 bg-blue-500 rounded mx-1"></div>
+						<span className="text-sm">Businesses (%)</span>
+					</div>
+					<div className="flex items-center">
+						<div className="w-4 h-4 bg-green-500 rounded mx-1"></div>
+						<span className="text-sm">Employment (%)</span>
+					</div>
+				</div>
+				{/* Data Table for Clarity */}
+				<div className="mt-4 overflow-x-auto">
+					<table className="min-w-full divide-y divide-gray-200">
+						<thead className="bg-gray-50">
+							<tr>
+								<th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+									Region
+								</th>
+								<th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+									Businesses (%)
+								</th>
+								<th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+									Employment (%)
+								</th>
+							</tr>
+						</thead>
+						<tbody className="bg-white divide-y divide-gray-200">
+							{globalComparison.map((region, index) => (
+								<tr key={index}>
+									<td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+										{region.region}
+									</td>
+									<td className="px-6 py-4 whitespace-nowrap text-sm text-blue-600 font-bold">
+										{region.businesses}%
+									</td>
+									<td className="px-6 py-4 whitespace-nowrap text-sm text-green-600 font-bold">
+										{region.employment}%
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	);
 };
 
-const DemandSideSection = () => {
+export const DemandSideSection = () => {
   const internalBarriers = [
     { barrier: 'Limited Awareness', impact: 85, severity: 'High' },
     { barrier: 'Poor Reporting Capacity', impact: 90, severity: 'High' },
@@ -194,7 +244,7 @@ const DemandSideSection = () => {
   );
 };
 
-const SupplySideSection = () => {
+export const SupplySideSection = () => {
   const riskTransmission = [
     { from: 'Environmental', to: 'Credit Risk', strength: 85 },
     { from: 'Environmental', to: 'Market Risk', strength: 70 },
@@ -253,34 +303,11 @@ const SupplySideSection = () => {
           ))}
         </div>
       </div>
-
-      <div className="disclosure-comparison">
-        <h3>Disclosure Obligations: Nigeria vs EU</h3>
-        <div className="comparison-table">
-          <div className="table-header">
-            <div className="header-item">Aspect</div>
-            <div className="header-item">Nigeria</div>
-            <div className="header-item">EU</div>
-          </div>
-          {[
-            ['Scope', 'Companies >50 employees', 'All Market Participants'],
-            ['Requirements', 'Carbon reduction measures', 'Comprehensive ESG disclosures'],
-            ['Detail Level', 'Basic', 'Highly Detailed'],
-            ['Enforcement', 'Developing', 'Strict']
-          ].map(([aspect, nigeria, eu]) => (
-            <div key={aspect} className="table-row">
-              <div className="row-item aspect">{aspect}</div>
-              <div className="row-item nigeria">{nigeria}</div>
-              <div className="row-item eu">{eu}</div>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };
 
-const AdvancedAnalyticsSection = () => {
+export const AdvancedAnalyticsSection = () => {
   // ESG Radar Chart Data
   const esgRadarData = [
     { dimension: 'Environmental', current: 65, target: 85, fullMark: 100 },
@@ -547,7 +574,7 @@ const AdvancedAnalyticsSection = () => {
   );
 };
 
-const ConclusionSection = () => {
+export const ConclusionSection = () => {
   const actionAreas = [
     { area: 'Simplified Standards', impact: 90, feasibility: 70 },
     { area: 'Data Infrastructure', impact: 85, feasibility: 50 },
@@ -626,6 +653,42 @@ const ConclusionSection = () => {
           </div>
         </div>
       </div>
+    </div>
+  );
+};
+
+const ESGDashboard = () => {
+  const [activeSection, setActiveSection] = useState('demand-side');
+
+  const sections = [
+    { id: 'demand-side', label: 'Demand Side', icon: Building },
+    { id: 'supply-side', label: 'Supply Side', icon: Building2 },
+    { id: 'advanced-analytics', label: 'Advanced Analytics', icon: BarChart },
+    { id: 'conclusion', label: 'Conclusion', icon: Target }
+  ];
+
+  return (
+    <div className="esg-dashboard">
+
+      <nav className="dashboard-nav">
+        {sections.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            className={`nav-item ${activeSection === id ? 'active' : ''}`}
+            onClick={() => setActiveSection(id)}
+          >
+            <Icon size={20} />
+            <span>{label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <main className="dashboard-content">
+        {activeSection === 'demand-side' && <DemandSideSection />}
+        {activeSection === 'supply-side' && <SupplySideSection />}
+        {activeSection === 'advanced-analytics' && <AdvancedAnalyticsSection />}
+        {activeSection === 'conclusion' && <ConclusionSection />}
+      </main>
     </div>
   );
 };

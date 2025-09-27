@@ -65,13 +65,15 @@ export const HybridPage: React.FC<HybridPageProps> = ({
   return (
     <div
       id={pageNumber ? `page-${pageNumber}` : undefined}
-      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm"
+      className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm select-text cursor-text"
       style={{
         width: `${width}px`, // Configurable width
         height: `${height}px`, // Configurable height
         pageBreakAfter: 'always',
         pageBreakInside: 'avoid',
-        overflow: 'hidden' // Prevent content overflow
+        overflow: 'visible', // Changed from hidden to visible
+        userSelect: 'text',
+        WebkitUserSelect: 'text'
       }}
     >
       {/* Content area with dynamic bottom padding */}
@@ -82,7 +84,7 @@ export const HybridPage: React.FC<HybridPageProps> = ({
           paddingBottom: `${footnoteHeight + 48}px`, // Add extra space for page number and buffer
           minHeight: '100%',
           maxHeight: '100%', // Prevent content from exceeding page height
-          overflow: 'hidden' // Prevent content overflow
+          overflow: 'visible' // Changed from hidden to visible
         }}
         className="flex flex-col h-full"
       >
@@ -95,7 +97,7 @@ export const HybridPage: React.FC<HybridPageProps> = ({
             pageBreakInside: 'avoid',
             // Prevent content overflow
             maxHeight: '100%',
-            overflow: 'hidden'
+            overflow: 'visible'
           }}
         >
           {/* Render content - either HTML string or React children */}
@@ -138,7 +140,7 @@ export const HybridPage: React.FC<HybridPageProps> = ({
       )}
 
       {/* Page number at bottom center */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 text-sm text-gray-500 z-10">
+      <div className="absolute bottom-6 left-0 right-0 text-center text-sm text-gray-500 z-10">
         {pageNumber}
       </div>
     </div>

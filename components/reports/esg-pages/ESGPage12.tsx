@@ -1,5 +1,5 @@
 import React from 'react';
-import { ReactPaginatedContent } from '../AdvancedPaginatedContent';
+import { HybridPage } from '../HybridPage';
 import {
   Table,
   TableBody,
@@ -13,6 +13,9 @@ interface ESGPage12Props {
   pageNumber?: number;
   footnoteStart?: number;
   footnotes?: string[];
+  width?: number;
+  height?: number;
+  showFootnotes?: boolean;
 }
 
 const defaultFootnotes = [
@@ -24,14 +27,18 @@ const defaultFootnotes = [
   'The Climate Change Act provides a framework for achieving low greenhouse gas emission (GHG), inclusive green growth and sustainable economic development through, inter alios, facilitating the mobilisation of finance and other resources necessary to ensure effective action on climate change and ensuring that private and public entities comply with stated climate change strategies, targets and National Climate Change Action Plan.'
 ];
 
-export const ESGPage12: React.FC<ESGPage12Props> = ({ pageNumber, footnoteStart, footnotes = defaultFootnotes }) => {
+export const ESGPage12: React.FC<ESGPage12Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   const footnoteLink = (num: number) => `#footnote-${num}`;
+  const footnoteIndex = (index: number) => footnoteStart + index - 1;
 
   return (
-    <ReactPaginatedContent
-      pageNumberStart={pageNumber}
+    <HybridPage
+      pageNumber={pageNumber}
+      footnotes={showFootnotes ? footnotes : undefined}
       footnoteStart={footnoteStart}
-      footnotes={footnotes}
+      components={{}}
+      width={width}
+      height={height}
     >
       <h3 className="text-lg font-semibold mb-3 text-blue-400">Sustainability Disclosures for the Financial Services Sector</h3>
       
@@ -40,60 +47,32 @@ export const ESGPage12: React.FC<ESGPage12Props> = ({ pageNumber, footnoteStart,
       </p>
       
       <p className="mb-4">
-        These disclosures typically cover (i) the environmental objectives to which underlying investments contribute (ii) how and to what extent criteria for sustainable economic activities are applied, including ESG risk management and governance practices; and (iii) the extent to which sustainable products invest in activities meeting the sustainability criteria<sup><a href={footnoteLink(48)} className="text-blue-600 hover:text-blue-800">48</a></sup>.
+        These disclosures typically cover (i) the environmental objectives to which underlying investments contribute (ii) how and to what extent criteria for sustainable economic activities are applied, including ESG risk management and governance practices; and (iii) the extent to which sustainable products invest in activities meeting the sustainability criteria<sup><a href={footnoteLink(footnoteIndex(1))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(1)}</a></sup>.
       </p>
       
       <p className="mb-4">
-        Disclosure regulations such as the SFDR and the Taxonomy Regulation impose obligations specifically on FIs, market participants, and issuers of sustainable products<sup><a href={footnoteLink(49)} className="text-blue-600 hover:text-blue-800">49</a></sup> requiring them to provide both pre-contractual and ongoing disclosures to end-investors<sup><a href={footnoteLink(50)} className="text-blue-600 hover:text-blue-800">50</a></sup>. These frameworks aim to reduce information asymmetries in the principal-agent relationship by clarifying how sustainability risks are integrated, how adverse sustainability impacts are considered, and how environmental or social characteristics are promoted<sup><a href={footnoteLink(51)} className="text-blue-600 hover:text-blue-800">51</a></sup>. They also strengthen transparency, enhance investor protection, and provide comparable benchmarks on the proportion of investments aligned with sustainable economic activities.
+        Disclosure regulations such as the SFDR and the Taxonomy Regulation impose obligations specifically on FIs, market participants, and issuers of sustainable products<sup><a href={footnoteLink(footnoteIndex(2))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(2)}</a></sup> requiring them to provide both pre-contractual and ongoing disclosures to end-investors<sup><a href={footnoteLink(footnoteIndex(3))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(3)}</a></sup>. These frameworks aim to reduce information asymmetries in the principal-agent relationship by clarifying how sustainability risks are integrated, how adverse sustainability impacts are considered, and how environmental or social characteristics are promoted<sup><a href={footnoteLink(footnoteIndex(4))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(4)}</a></sup>. They also strengthen transparency, enhance investor protection, and provide comparable benchmarks on the proportion of investments aligned with sustainable economic activities.
       </p>
       
       <p className="mb-4">
-        At the EU level, regulations establish technical screening criteria regime<sup><a href={footnoteLink(52)} className="text-blue-600 hover:text-blue-800">52</a></sup> for environmental objectives, notably climate change mitigation, with provisions for regular updates to reflect evolving science and technology<sup><a href={footnoteLink(53)} className="text-blue-600 hover:text-blue-800">53</a></sup>.
+        At the EU level, regulations establish technical screening criteria regime<sup><a href={footnoteLink(footnoteIndex(5))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(5)}</a></sup> for environmental objectives, notably climate change mitigation, with provisions for regular updates to reflect evolving science and technology<sup><a href={footnoteLink(footnoteIndex(6))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(6)}</a></sup>.
       </p>
       
       <h4 className="font-semibold mb-2">Disclosure Obligations</h4>
       
       <p className="mb-4">
-        Nigeria does not yet have a sustainability disclosure regime specific to the financial services sector, Section 24(1)(a) of the Climate Change Act requires private companies with more than 50 employees to adopt measures aligned with national annual carbon-emission reduction targets under the National Climate Change Action Plan<sup><a href={footnoteLink(54)} className="text-blue-600 hover:text-blue-800">54</a></sup>.
+        Nigeria does not yet have a sustainability disclosure regime specific to the financial services sector, Section 24(1)(a) of the Climate Change Act requires private companies with more than 50 employees to adopt measures aligned with national annual carbon-emission reduction targets under the National Climate Change Action Plan<sup><a href={footnoteLink(footnoteIndex(7))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(7)}</a></sup>.
       </p>
 
       <p className="mb-4">
-        By contrast, FMPs subject to EU laws must comply with the Sustainability Finance Disclosure Regulation and the Taxonomy Regulation (together, the "**EU Disclosure Regulations**")<sup><a href={footnoteLink(55)} className="text-blue-600 hover:text-blue-800">55</a></sup>. The EU Disclosure Regulations require market participants to publish and maintain disclosures on their websites, covering the principal adverse impacts of investment decisions on sustainability factors and the due diligence policies applied<sup><a href={footnoteLink(56)} className="text-blue-600 hover:text-blue-800">56</a></sup>. They also prescribe detailed pre-contractual disclosures<sup><a href={footnoteLink(57)} className="text-blue-600 hover:text-blue-800">57</a></sup>, including environmental objectives<sup><a href={footnoteLink(58)} className="text-blue-600 hover:text-blue-800">58</a></sup>, criteria for assessing environmentally sustainable activities<sup><a href={footnoteLink(59)} className="text-blue-600 hover:text-blue-800">59</a></sup>, the nature and details of information to be disclosed<sup><a href={footnoteLink(60)} className="text-blue-600 hover:text-blue-800">60</a></sup>, activities contributing to climate change mitigation<sup><a href={footnoteLink(61)} className="text-blue-600 hover:text-blue-800">61</a></sup>, and enabling activities<sup><a href={footnoteLink(62)} className="text-blue-600 hover:text-blue-800">62</a></sup>. Importantly, EU member states retain discretion to adopt more stringent disclosure requirements for market participants headquartered in their jurisdictions<sup><a href={footnoteLink(63)} className="text-blue-600 hover:text-blue-800">63</a></sup>.
+        By contrast, FMPs subject to EU laws must comply with the Sustainability Finance Disclosure Regulation and the Taxonomy Regulation (together, the "EU Disclosure Regulations")<sup><a href={footnoteLink(footnoteIndex(8))} className="text-blue-600 hover:text-blue-800">{footnoteIndex(8)}</a></sup>. The EU Disclosure Regulations require market participants to publish and maintain disclosures on their websites, covering the principal adverse impacts of investment decisions on sustainability factors and the due diligence policies applied. They also prescribe detailed pre-contractual disclosures, including environmental objectives, criteria for assessing environmentally sustainable activities, the nature and details of information to be disclosed, activities contributing to climate change mitigation, and enabling activities. Importantly, EU member states retain discretion to adopt more stringent disclosure requirements for market participants headquartered in their jurisdictions.
       </p>
 
       {/* Disclosure Obligations Comparison Tables */}
       <div className="my-8">
         <h3 className="text-lg font-semibold mb-4 text-blue-600">Disclosure Obligations: Nigeria vs EU</h3>
 
-        {/* Demand-Side vs Supply-Side Challenges Table */}
-        <div className="mb-6">
-          <Table className="text-xs border-gray-300">
-            <TableHeader>
-              <TableRow className="border-b border-gray-300">
-                <TableHead className="text-left font-medium text-gray-800 py-2">Demand-Side Challenges (SMEs)</TableHead>
-                <TableHead className="text-left font-medium text-gray-800 py-2">Supply-Side Challenges (Financial Institutions)</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow className="border-b border-gray-200">
-                <TableCell className="align-top py-2 text-gray-700">Lack of ESG-related data/metrics</TableCell>
-                <TableCell className="align-top py-2 text-gray-700">Frameworks designed for large corporates</TableCell>
-              </TableRow>
-              <TableRow className="border-b border-gray-200">
-                <TableCell className="align-top py-2 text-gray-700">No clear/applicable ESG standards</TableCell>
-                <TableCell className="align-top py-2 text-gray-700">Do not consider SME-specific constraints</TableCell>
-              </TableRow>
-              <TableRow className="border-b border-gray-200">
-                <TableCell className="align-top py-2 text-gray-700">Limited knowledge/capacity for ESG integration</TableCell>
-                <TableCell className="align-top py-2 text-gray-700">Too complex, rigid, or inaccessible products</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell className="align-top py-2 text-gray-700">Few technical resources for ESG reporting</TableCell>
-                <TableCell className="align-top py-2 text-gray-700">Dependence on reliable data SMEs lack</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </div>
+  
 
         {/* Nigeria vs EU Regulatory Comparison Table */}
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
@@ -108,32 +87,30 @@ export const ESGPage12: React.FC<ESGPage12Props> = ({ pageNumber, footnoteStart,
             <TableBody>
               <TableRow>
                 <TableCell className="font-medium text-xs">Scope</TableCell>
-                <TableCell className="text-xs">Companies {'>'}50 employees</TableCell>
-                <TableCell className="text-xs">All Market Participants</TableCell>
+                <TableCell className="text-xs bg-red-50">Companies {'>'}50 employees</TableCell>
+                <TableCell className="text-xs bg-blue-50">All Market Participants</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="font-medium text-xs">Requirements</TableCell>
-                <TableCell className="text-xs">Carbon reduction measures</TableCell>
-                <TableCell className="text-xs">Comprehensive ESG disclosures</TableCell>
+                <TableCell className="text-xs bg-red-50">Carbon reduction measures</TableCell>
+                <TableCell className="text-xs bg-blue-50">Comprehensive ESG disclosures</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="font-medium text-xs">Detail Level</TableCell>
-                <TableCell className="text-xs">Basic</TableCell>
-                <TableCell className="text-xs">Highly Detailed</TableCell>
+                <TableCell className="text-xs bg-red-50">Basic</TableCell>
+                <TableCell className="text-xs bg-blue-50">Highly Detailed</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell className="font-medium text-xs">Enforcement</TableCell>
-                <TableCell className="text-xs">Developing</TableCell>
-                <TableCell className="text-xs">Strict</TableCell>
+                <TableCell className="text-xs bg-red-50">Developing</TableCell>
+                <TableCell className="text-xs bg-blue-50">Strict</TableCell>
               </TableRow>
             </TableBody>
           </Table>
         </div>
       </div>
-    </ReactPaginatedContent>
+    </HybridPage>
   );
 };
 
 export { defaultFootnotes };
-
-

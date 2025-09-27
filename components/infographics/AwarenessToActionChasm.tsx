@@ -1,9 +1,9 @@
 import React from 'react';
 import { InfographicContainer, KeyInsight } from './helpers';
 
-export const AwarenessToActionChasm: React.FC = () => (
+export const AwarenessToActionChasm: React.FC = () => (<>
   <InfographicContainer title="The Awareness-to-Action Chasm">
-    <div className="flex items-center justify-between my-8">
+    <div className="flex items-center justify-between my-8 p-4">
       <div className="text-center w-1/3">
         <div className="relative w-32 h-32 rounded-full bg-[#0099ce] flex justify-center items-center text-white text-3xl font-bold mx-auto">
           83%
@@ -23,6 +23,6 @@ export const AwarenessToActionChasm: React.FC = () => (
         <p className="mt-4 font-semibold text-[#002060]">Take Action</p>
       </div>
     </div>
-    <KeyInsight text="This stark gap highlights that awareness alone is insufficient; SMEs need practical tools, simplified processes, and clear incentives to act." />
   </InfographicContainer>
+   <KeyInsight text="This stark gap highlights that awareness alone is insufficient; SMEs need practical tools, simplified processes, and clear incentives to act." /></>
 );

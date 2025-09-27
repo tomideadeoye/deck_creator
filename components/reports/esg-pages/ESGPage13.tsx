@@ -1,10 +1,13 @@
 import React from 'react';
-import { ReactPaginatedContent } from '../AdvancedPaginatedContent';
+import { HybridPage } from '../HybridPage';
 
 interface ESGPage13Props {
   pageNumber?: number;
   footnoteStart?: number;
   footnotes?: string[];
+  width?: number;
+  height?: number;
+  showFootnotes?: boolean;
 }
 
 const defaultFootnotes = [
@@ -19,12 +22,17 @@ const defaultFootnotes = [
   'See recital 28 of the Sustainable Finance Disclosure Regulation'
 ];
 
-export const ESGPage13: React.FC<ESGPage13Props> = ({ pageNumber, footnoteStart, footnotes = defaultFootnotes }) => {
+export const ESGPage13: React.FC<ESGPage13Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
+  const footnoteIndex = (index: number) => footnoteStart + index - 1;
+
   return (
-    <ReactPaginatedContent
-      pageNumberStart={pageNumber}
+    <HybridPage
+      pageNumber={pageNumber}
+      footnotes={showFootnotes ? footnotes : undefined}
       footnoteStart={footnoteStart}
-      footnotes={footnotes}
+      components={{}}
+      width={width}
+      height={height}
     >
       <h2 className="text-xl font-semibold mb-3 text-blue-500">Conclusion</h2>
       
@@ -35,14 +43,8 @@ export const ESGPage13: React.FC<ESGPage13Props> = ({ pageNumber, footnoteStart,
       <p className="mb-4">
         The disconnect between SMEs lacking the capacity for comprehensive ESG reporting and FIs mandated to require it, remains the central constraint to mobilizing green capital. Bridging the gap will require a coordinated, multi-stakeholder effort to tackle systemic issues such as data scarcity, fragmented guidance, and the misalignment of international standards and local market realities. Only through coordinated action among regulators, FIs, investors, and SME support networks can Nigeria establish a practical and inclusive sustainable finance ecosystem that channels ESG-linked capital to small businesses.
       </p>
-      
-     
-      
-     
-    </ReactPaginatedContent>
+    </HybridPage>
   );
 };
 
 export { defaultFootnotes };
-
-
