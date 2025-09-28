@@ -94,7 +94,7 @@ export class PDFGenerator {
     });
   }
 
-  // Method 1: react-to-pdf (enhanced)
+  // Method 1: react-to-pdf (enhanced pagination)
   static async generateWithReactToPDF(
     element: React.RefObject<HTMLDivElement>,
     filename: string,
@@ -104,32 +104,121 @@ export class PDFGenerator {
 
     await this.waitForImages();
 
+    // Pre-process element for better pagination
+    const originalElement = element.current;
+    const originalStyles = {
+      maxWidth: originalElement.style.maxWidth,
+      width: originalElement.style.width,
+      margin: originalElement.style.margin,
+      padding: originalElement.style.padding,
+      boxSizing: originalElement.style.boxSizing
+    };
+
+    // Apply print-optimized styles
+    originalElement.style.maxWidth = 'none';
+    originalElement.style.width = '100%';
+    originalElement.style.margin = '0';
+    originalElement.style.padding = '20px';
+    originalElement.style.boxSizing = 'border-box';
+
+    // Add CSS for better page breaking
+    const printStyles = document.createElement('style');
+    printStyles.textContent = `
+      @media print {
+        .page-break-before { page-break-before: always; }
+        .page-break-after { page-break-after: always; }
+        .avoid-break { page-break-inside: avoid; }
+        .page-break-inside-avoid { page-break-inside: avoid; }
+
+        /* Force page breaks before major sections */
+        h1, h2, h3 { page-break-before: always; }
+        h1:first-child, h2:first-child, h3:first-child { page-break-before: avoid; }
+
+        /* Avoid breaking inside important content */
+        .alert, .card, .panel { page-break-inside: avoid; }
+        ul, ol { page-break-inside: avoid; }
+        li { page-break-inside: avoid; }
+        .flex { page-break-inside: avoid; }
+        .grid { page-break-inside: avoid; }
+
+        /* Better image handling */
+        img { max-width: 100%; height: auto; page-break-inside: avoid; }
+
+        /* Enhanced print styles */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        /* Force visibility of all elements */
+        * {
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+      }
+
+      /* Additional print optimizations */
+      @page {
+        margin: 20mm;
+        size: A4;
+      }
+    `;
+    document.head.appendChild(printStyles);
+
     const pdfOptions = {
       filename,
-      method: 'open' as const,
-      resolution: options.quality === 'high' ? 2 : options.quality === 'low' ? 1 : 1.5,
+      method: 'save' as const, // Changed from 'open' to 'save'
+      resolution: options.quality === 'high' ? 3 : options.quality === 'low' ? 1.5 : 2,
       page: {
-        margin: 1,
+        margin: 20, // Increased margin for better layout
         format: options.format || 'a4',
         orientation: options.orientation || 'portrait'
-      } as const
+      } as const,
+      canvas: {
+        mimeType: 'image/png' as const,
+        useCORS: true,
+        allowTaint: false,
+        scale: options.quality === 'high' ? 2 : options.quality === 'low' ? 1 : 1.5
+      },
+      overrides: {
+        pdf: {
+          compress: true,
+          putOnlyUsedFonts: true
+        }
+      }
     };
 
     try {
       await generatePDF(element, pdfOptions);
     } catch (error) {
       console.error('react-to-pdf generation failed:', error);
-      // Fallback with simpler options
-      await generatePDF(element, {
-        ...pdfOptions,
-        filename: filename.replace('.pdf', '-fallback.pdf'),
-        resolution: 1,
-        page: { margin: 0.5, format: 'a4' }
-      });
+
+      // Enhanced fallback with simpler options
+      try {
+        await generatePDF(element, {
+          filename: filename.replace('.pdf', '-fallback.pdf'),
+          resolution: 1.5,
+          page: {
+            margin: 15,
+            format: options.format || 'a4',
+            orientation: options.orientation || 'portrait'
+          }
+        });
+      } catch (fallbackError) {
+        console.error('Fallback PDF generation also failed:', fallbackError);
+        throw fallbackError;
+      }
+    } finally {
+      // Always restore original styles and remove print styles
+      Object.assign(originalElement.style, originalStyles);
+      if (printStyles.parentNode) {
+        document.head.removeChild(printStyles);
+      }
     }
   }
 
-  // Method 2: html2canvas + jsPDF (Fixed for proper pagination)
+  // Method 2: html2canvas + jsPDF (Perfect Visual Fidelity - DOM Screenshot)
   static async generateWithHtml2Canvas(
     element: React.RefObject<HTMLDivElement>,
     filename: string,
@@ -137,65 +226,480 @@ export class PDFGenerator {
   ): Promise<void> {
     if (!element.current) return;
 
-    await this.waitForImages();
+    let originalStyles: any = {};
 
-    const pdf = new jsPDF({
-      orientation: options.orientation || 'portrait',
-      unit: 'mm',
-      format: options.format || 'a4'
-    });
+    try {
+      // Enhanced waiting for all assets
+      await this.waitForImagesInElement(element.current);
+      await this.waitForFonts();
+      await this.waitForAnimations();
 
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = pdf.internal.pageSize.getHeight();
+      const pdf = new jsPDF({
+        orientation: options.orientation || 'portrait',
+        unit: 'mm',
+        format: options.format || 'a4'
+      });
 
-    // Get the actual element dimensions
-    const elementRect = element.current.getBoundingClientRect();
-    const elementHeight = element.current.scrollHeight;
-    const elementWidth = element.current.scrollWidth;
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
 
-    // Calculate scale to fit A4 width while maintaining aspect ratio
-    const scale = options.quality === 'high' ? 2 : options.quality === 'low' ? 1 : 1.5;
-    const canvasWidth = elementWidth * scale;
-    const canvasHeight = elementHeight * scale;
+      // Pre-process element for better capture
+      const originalElement = element.current;
+      originalStyles = {
+        transform: originalElement.style.transform,
+        transition: originalElement.style.transition,
+        filter: originalElement.style.filter,
+        opacity: originalElement.style.opacity,
+        visibility: originalElement.style.visibility
+      };
 
-    // Calculate how many pages we need
-    const pageHeightPx = (pdfHeight / pdfWidth) * canvasWidth;
-    const totalPages = Math.ceil(canvasHeight / pageHeightPx);
+      // Temporarily remove any transforms/filters that might interfere
+      originalElement.style.transform = 'none';
+      originalElement.style.transition = 'none';
+      originalElement.style.filter = 'none';
+      originalElement.style.opacity = '1';
+      originalElement.style.visibility = 'visible';
 
-    // Capture the full element as one canvas
-    const canvas = await html2canvas(element.current, {
-      scale: scale,
-      useCORS: true,
-      allowTaint: true,
-      backgroundColor: '#ffffff',
-      logging: false,
-      width: elementWidth,
-      height: elementHeight
-    });
+      // Force layout recalculation
+      originalElement.offsetWidth;
+      originalElement.offsetHeight;
 
-    const imgData = canvas.toDataURL('image/png');
+      // Get precise element dimensions
+      const elementRect = originalElement.getBoundingClientRect();
+      const elementHeight = originalElement.scrollHeight;
+      const elementWidth = originalElement.scrollWidth;
 
-    // Split into pages properly
-    for (let page = 0; page < totalPages; page++) {
-      if (page > 0) {
-        pdf.addPage();
+      // Ultra-high quality settings for crystal clear images
+      const scale = options.quality === 'high' ? 4 : options.quality === 'low' ? 2 : 3;
+      const dpi = options.quality === 'high' ? 400 : options.quality === 'low' ? 200 : 300;
+
+      // Pre-load all images before capture
+      await this.preloadAllImages(originalElement);
+  
+      // Enhanced html2canvas options for crystal clear images
+      const canvas = await new Promise<HTMLCanvasElement>((resolve, reject) => {
+        html2canvas(originalElement, {
+          scale: scale,
+          useCORS: true,
+          allowTaint: true, // Allow cross-origin for better image handling
+          backgroundColor: '#ffffff', // Force white background
+          logging: false,
+          width: elementWidth,
+          height: elementHeight,
+          // Enhanced options for perfect image quality
+          imageTimeout: 45000, // Extra long timeout for all images
+          removeContainer: false,
+          foreignObjectRendering: true, // Better SVG support
+          // Ensure all styles are computed and elements are visible
+          onclone: (clonedDoc) => {
+            // Force all elements to be fully visible and styled
+            const allElements = clonedDoc.querySelectorAll('*');
+
+            allElements.forEach((el: Element) => {
+              const htmlEl = el as HTMLElement;
+
+              // Get computed styles from original document
+              const originalEl = element.current?.querySelector(`[data-reactid="${htmlEl.getAttribute('data-reactid')}"]`) ||
+                               element.current?.querySelector(`#${htmlEl.id}`) ||
+                               htmlEl;
+
+              let computedStyles: CSSStyleDeclaration;
+              try {
+                computedStyles = window.getComputedStyle(originalEl as Element);
+              } catch {
+                computedStyles = window.getComputedStyle(htmlEl);
+              }
+
+              // Force visibility and remove any opacity/filters that could cause greying
+              htmlEl.style.setProperty('opacity', '1', 'important');
+              htmlEl.style.setProperty('visibility', 'visible', 'important');
+              htmlEl.style.display = computedStyles.display || 'block';
+              htmlEl.style.setProperty('filter', 'none', 'important');
+              htmlEl.style.setProperty('backdrop-filter', 'none', 'important');
+              htmlEl.style.setProperty('transform', 'none', 'important');
+              htmlEl.style.setProperty('transition', 'none', 'important');
+
+              // Ensure background is properly set
+              if (computedStyles.backgroundColor && computedStyles.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                htmlEl.style.backgroundColor = computedStyles.backgroundColor;
+              } else if (htmlEl.tagName === 'BODY' || htmlEl.tagName === 'HTML') {
+                htmlEl.style.backgroundColor = '#ffffff';
+              }
+
+              // Handle images specifically (including avatars) - AGGRESSIVE IMAGE FIX
+              if (htmlEl.tagName === 'IMG') {
+                const img = htmlEl as HTMLImageElement;
+
+                // Force maximum visibility
+                img.style.setProperty('opacity', '1', 'important');
+                img.style.setProperty('visibility', 'visible', 'important');
+                img.style.setProperty('filter', 'none', 'important');
+                img.style.setProperty('backdrop-filter', 'none', 'important');
+                img.style.display = 'block';
+                img.style.imageRendering = 'auto'; // Better quality
+
+                // Ensure proper dimensions
+                if (img.naturalWidth && img.naturalHeight) {
+                  img.style.width = img.naturalWidth + 'px';
+                  img.style.height = img.naturalHeight + 'px';
+                  img.style.maxWidth = 'none';
+                  img.style.maxHeight = 'none';
+                } else if (computedStyles.width && computedStyles.height) {
+                  img.style.width = computedStyles.width;
+                  img.style.height = computedStyles.height;
+                }
+
+                // Handle loading states - be more aggressive with fallbacks
+                if (!img.complete || img.naturalWidth === 0) {
+                  // Hide broken images immediately
+                  img.style.display = 'none';
+                  img.style.visibility = 'hidden';
+
+                  // Find and show fallback aggressively
+                  const container = htmlEl.parentElement;
+                  if (container) {
+                    const fallback = container.querySelector('[class*="fallback"], [class*="Fallback"], [data-fallback]');
+                    if (fallback) {
+                      const fallbackEl = fallback as HTMLElement;
+                      fallbackEl.style.display = 'flex !important';
+                      fallbackEl.style.visibility = 'visible !important';
+                      fallbackEl.style.opacity = '1 !important';
+                      fallbackEl.style.alignItems = 'center';
+                      fallbackEl.style.justifyContent = 'center';
+                      fallbackEl.style.backgroundColor = computedStyles.backgroundColor || '#2563eb';
+                      fallbackEl.style.color = '#ffffff';
+                      fallbackEl.style.borderRadius = '50%';
+                      fallbackEl.style.fontWeight = 'bold';
+                    }
+                  }
+                } else {
+                  // Image loaded successfully - ensure it's visible
+                  img.style.display = 'block';
+                  img.style.visibility = 'visible';
+                }
+
+                // Remove any lazy loading attributes that might interfere
+                img.removeAttribute('loading');
+                img.removeAttribute('lazy');
+              }
+
+              // Handle SVG elements (including Lucide React icons)
+              if (htmlEl.tagName === 'SVG' || htmlEl.closest('svg')) {
+                const svgEl = htmlEl.tagName === 'SVG' ? htmlEl : htmlEl.closest('svg') as SVGElement;
+
+                // Aggressive SVG visibility
+                svgEl.style.setProperty('opacity', '1', 'important');
+                svgEl.style.setProperty('visibility', 'visible', 'important');
+                svgEl.style.setProperty('filter', 'none', 'important');
+                svgEl.style.setProperty('backdrop-filter', 'none', 'important');
+                svgEl.style.display = computedStyles.display || 'inline-block';
+
+                // Ensure SVG has explicit dimensions
+                if (!svgEl.style.width && computedStyles.width) {
+                  svgEl.style.width = computedStyles.width;
+                }
+                if (!svgEl.style.height && computedStyles.height) {
+                  svgEl.style.height = computedStyles.height;
+                }
+
+                // Set default dimensions if missing
+                if (!svgEl.style.width) svgEl.style.width = '1em';
+                if (!svgEl.style.height) svgEl.style.height = '1em';
+
+                // Ensure SVG viewport is set
+                if (!svgEl.getAttribute('viewBox') && !svgEl.getAttribute('width')) {
+                  svgEl.setAttribute('width', '24');
+                  svgEl.setAttribute('height', '24');
+                  svgEl.setAttribute('viewBox', '0 0 24 24');
+                }
+
+                // Handle fill and stroke for icons
+                const paths = svgEl.querySelectorAll('path, circle, rect, line, polyline, polygon');
+                paths.forEach((path) => {
+                  const pathEl = path as SVGElement;
+                  pathEl.style.setProperty('opacity', '1', 'important');
+                  pathEl.style.setProperty('visibility', 'visible', 'important');
+                  pathEl.style.setProperty('fill', computedStyles.color || 'currentColor', 'important');
+                  pathEl.style.setProperty('stroke', computedStyles.color || 'currentColor', 'important');
+                });
+
+              }
+
+              // Handle icon containers (Lucide React wrapper divs)
+              if (htmlEl.classList.contains('lucide') || htmlEl.classList.contains('lucide-react') ||
+                  htmlEl.querySelector('svg')) {
+                htmlEl.style.setProperty('opacity', '1', 'important');
+                htmlEl.style.setProperty('visibility', 'visible', 'important');
+                htmlEl.style.display = 'inline-block';
+                htmlEl.style.verticalAlign = 'middle';
+              }
+
+              // Handle canvas elements (charts)
+              if (htmlEl.tagName === 'CANVAS') {
+                const canvasEl = htmlEl as HTMLCanvasElement;
+                canvasEl.style.setProperty('opacity', '1', 'important');
+                canvasEl.style.setProperty('visibility', 'visible', 'important');
+                canvasEl.style.setProperty('filter', 'none', 'important');
+              }
+
+              // Handle links and external links
+              if (htmlEl.tagName === 'A') {
+                const link = htmlEl as HTMLAnchorElement;
+                link.style.setProperty('opacity', '1', 'important');
+                link.style.setProperty('visibility', 'visible', 'important');
+                link.style.textDecoration = computedStyles.textDecoration || 'none';
+                link.style.color = computedStyles.color || 'inherit';
+              }
+
+              // Handle elements with background opacity (like bg-white/70)
+              if (computedStyles.backgroundColor && computedStyles.backgroundColor.includes('rgba')) {
+                // Convert rgba to solid color for PDF compatibility
+                const rgbaMatch = computedStyles.backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*[\d.]+)?\)/);
+                if (rgbaMatch) {
+                  const [_, r, g, b] = rgbaMatch;
+                  htmlEl.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                }
+              }
+
+              // Handle Tailwind opacity classes
+              if (htmlEl.classList.contains('bg-white/70') || htmlEl.classList.contains('bg-white/80') ||
+                  htmlEl.classList.contains('bg-gray-50/50') || htmlEl.classList.toString().includes('/')) {
+                // Remove opacity from background for PDF compatibility
+                htmlEl.style.backgroundColor = '#ffffff';
+              }
+
+              // Handle flexbox and complex layouts
+              if (computedStyles.display === 'flex' || htmlEl.classList.contains('flex')) {
+                htmlEl.style.display = 'flex';
+                htmlEl.style.flexDirection = computedStyles.flexDirection || 'row';
+                htmlEl.style.justifyContent = computedStyles.justifyContent || 'flex-start';
+                htmlEl.style.alignItems = computedStyles.alignItems || 'stretch';
+                htmlEl.style.flexWrap = computedStyles.flexWrap || 'nowrap';
+              }
+
+              // Handle rounded corners and shadows
+              if (computedStyles.borderRadius) {
+                htmlEl.style.borderRadius = computedStyles.borderRadius;
+              }
+              if (computedStyles.boxShadow && computedStyles.boxShadow !== 'none') {
+                // Simplify shadows for PDF compatibility
+                htmlEl.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+              }
+
+              // Handle text elements
+              if (['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SPAN', 'DIV'].includes(htmlEl.tagName)) {
+                htmlEl.style.setProperty('opacity', '1', 'important');
+                htmlEl.style.setProperty('visibility', 'visible', 'important');
+                htmlEl.style.color = computedStyles.color || 'inherit';
+                htmlEl.style.fontSize = computedStyles.fontSize || 'inherit';
+                htmlEl.style.fontWeight = computedStyles.fontWeight || 'normal';
+                htmlEl.style.fontFamily = computedStyles.fontFamily || 'inherit';
+                htmlEl.style.lineHeight = computedStyles.lineHeight || 'normal';
+              }
+
+              // Handle Avatar components and fallbacks
+              if (htmlEl.classList.contains('avatar') || htmlEl.classList.contains('Avatar') ||
+                  htmlEl.closest('[class*="avatar"], [class*="Avatar"]')) {
+                htmlEl.style.setProperty('opacity', '1', 'important');
+                htmlEl.style.setProperty('visibility', 'visible', 'important');
+                htmlEl.style.display = 'flex';
+                htmlEl.style.alignItems = 'center';
+                htmlEl.style.justifyContent = 'center';
+                // Ensure proper sizing
+                if (computedStyles.width) htmlEl.style.width = computedStyles.width;
+                if (computedStyles.height) htmlEl.style.height = computedStyles.height;
+              }
+
+              // Handle fallback elements (for missing images)
+              if (htmlEl.classList.contains('fallback') || htmlEl.classList.contains('Fallback') ||
+                  htmlEl.getAttribute('data-fallback') === 'true') {
+                htmlEl.style.setProperty('opacity', '1', 'important');
+                htmlEl.style.setProperty('visibility', 'visible', 'important');
+                htmlEl.style.display = 'flex';
+                htmlEl.style.alignItems = 'center';
+                htmlEl.style.justifyContent = 'center';
+                // Ensure fallback text is visible
+                htmlEl.style.color = computedStyles.color || '#ffffff';
+                htmlEl.style.backgroundColor = computedStyles.backgroundColor || '#2563eb';
+              }
+
+              // Handle ring/border utilities
+              if (htmlEl.classList.contains('ring-2') || htmlEl.classList.toString().includes('ring-')) {
+                htmlEl.style.border = `2px solid ${computedStyles.borderColor || '#e5e7eb'}`;
+                htmlEl.style.borderRadius = computedStyles.borderRadius || '9999px';
+              }
+
+              // Handle gradient backgrounds
+              if (computedStyles.backgroundImage && computedStyles.backgroundImage.includes('gradient')) {
+                // Simplify gradients to solid colors for PDF compatibility
+                if (computedStyles.backgroundImage.includes('blue')) {
+                  htmlEl.style.backgroundColor = '#2563eb';
+                } else if (computedStyles.backgroundImage.includes('gray') || computedStyles.backgroundImage.includes('grey')) {
+                  htmlEl.style.backgroundColor = '#6b7280';
+                } else {
+                  htmlEl.style.backgroundColor = '#ffffff';
+                }
+                htmlEl.style.backgroundImage = 'none';
+              }
+
+              // Force layout by accessing offset properties
+              htmlEl.offsetWidth;
+              htmlEl.offsetHeight;
+            });
+
+            // Additional pass to ensure all styles are applied
+            setTimeout(() => {
+              allElements.forEach((el: Element) => {
+                const htmlEl = el as HTMLElement;
+                htmlEl.offsetWidth; // Force layout recalculation
+              });
+
+              // Small delay to ensure everything is ready
+              setTimeout(() => {
+                // The canvas will be created after this callback
+              }, 200);
+            }, 100);
+          }
+        }).then(resolve).catch(reject);
+      });
+
+      const imgData = canvas.toDataURL('image/png', 1.0); // Maximum quality
+
+      // Calculate pagination with high precision
+      const canvasAspectRatio = canvas.height / canvas.width;
+      const pageHeightPx = pdfHeight * (dpi / 25.4); // Convert mm to pixels at target DPI
+      const pageWidthPx = pdfWidth * (dpi / 25.4);
+
+      const totalPages = Math.ceil(canvas.height / pageHeightPx);
+
+      // Add pages with perfect image placement
+      for (let page = 0; page < totalPages; page++) {
+        if (page > 0) {
+          pdf.addPage();
+        }
+
+        const yOffset = page * pageHeightPx;
+        const remainingHeight = Math.min(pageHeightPx, canvas.height - yOffset);
+
+        // Perfect image positioning and sizing
+        pdf.addImage(
+          imgData,
+          'PNG',
+          0,                          // x position (full width)
+          -yOffset * (pdfHeight / pageHeightPx), // y position (converted to PDF units)
+          pdfWidth,                   // width (full page width)
+          (remainingHeight / pageHeightPx) * pdfHeight, // height (proportional)
+          undefined,                  // alias
+          'FAST'                      // compression for speed
+        );
       }
 
-      const yOffset = page * pageHeightPx;
-      const remainingHeight = Math.min(pageHeightPx, canvasHeight - yOffset);
-
-      // Add image for this page section
-      pdf.addImage(
-        imgData,
-        'PNG',
-        0,                    // x position
-        -yOffset / scale,     // y position (convert back from scaled coordinates)
-        pdfWidth,             // width to fit A4
-        remainingHeight / scale  // height for this page
-      );
+      pdf.save(filename);
+    } catch (error: any) {
+      console.error('html2canvas PDF generation failed:', error);
+      throw new Error(`PDF generation failed: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      // Always restore original styles
+      if (element.current && originalStyles) {
+        Object.assign(element.current.style, originalStyles);
+      }
     }
+  }
 
-    pdf.save(filename);
+  // Helper: Wait for fonts to load
+  private static async waitForFonts(timeout: number = 2000): Promise<void> {
+    return new Promise((resolve) => {
+      if ('fonts' in document) {
+        document.fonts.ready.then(() => resolve());
+      } else {
+        // Fallback for older browsers
+        setTimeout(resolve, 500);
+      }
+      setTimeout(resolve, timeout); // Safety timeout
+    });
+  }
+
+  // Helper: Wait for animations to complete
+  private static async waitForAnimations(timeout: number = 1000): Promise<void> {
+    return new Promise((resolve) => {
+      // Wait for any CSS animations to complete
+      const animatedElements = document.querySelectorAll('*[style*="animation"], *[class*="animate"]');
+      if (animatedElements.length === 0) {
+        resolve();
+        return;
+      }
+
+      // Simple timeout - in practice you might want more sophisticated animation detection
+      setTimeout(resolve, timeout);
+    });
+  }
+
+  // Helper: Pre-load all images to ensure they're ready for capture
+  private static async preloadAllImages(element: HTMLElement): Promise<void> {
+    const images = element.querySelectorAll('img');
+    if (images.length === 0) return;
+
+    const imagePromises: Promise<void>[] = [];
+
+    images.forEach((img) => {
+      const promise = new Promise<void>((resolve) => {
+        // If image is already loaded successfully, resolve immediately
+        if (img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          resolve();
+          return;
+        }
+
+        // If no src, skip
+        if (!img.src || img.src === '') {
+          resolve();
+          return;
+        }
+
+        let resolved = false;
+
+        const resolveOnce = () => {
+          if (!resolved) {
+            resolved = true;
+            resolve();
+          }
+        };
+
+        // Set up event listeners
+        img.onload = resolveOnce;
+        img.onerror = () => {
+          console.warn(`Image failed to load: ${img.src}`);
+          resolveOnce(); // Still resolve to not block PDF generation
+        };
+
+        // If already complete but failed, resolve
+        if (img.complete && (img.naturalWidth === 0 || img.naturalHeight === 0)) {
+          console.warn(`Image failed to load: ${img.src}`);
+          resolveOnce();
+          return;
+        }
+
+        // Timeout after 15 seconds
+        setTimeout(() => {
+          if (!resolved) {
+            console.warn(`Image load timeout: ${img.src}`);
+            resolveOnce();
+          }
+        }, 15000);
+
+        // Force reload by setting src again (helps with cached images)
+        const currentSrc = img.src;
+        img.src = '';
+        img.src = currentSrc;
+      });
+
+      imagePromises.push(promise);
+    });
+
+    // Wait for all images to load (or fail)
+    await Promise.all(imagePromises);
+
+    // Additional delay to ensure everything is stable
+    await new Promise(resolve => setTimeout(resolve, 500));
   }
 
 
