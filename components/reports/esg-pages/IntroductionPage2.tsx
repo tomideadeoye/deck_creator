@@ -18,7 +18,7 @@ interface IntroductionPage2Props {
 
 export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
   pageNumber,
-  footnoteStart = 1,
+  footnoteStart = 5,
   width = 794,
   height = 1123,
   showFootnotes = true
@@ -34,10 +34,10 @@ export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
 				to financing access.
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 4}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-5"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 4}
+						5
 					</a>
 				</sup>{" "}
 				These findings echo the World Bank's <i>Doing Business</i> report, which
@@ -45,10 +45,10 @@ export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
 				business
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 5}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-6"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 5}
+						6
 					</a>
 				</sup>{" "}
 				.
@@ -67,20 +67,20 @@ export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
 				towards achieving the Sustainable Development Goals
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 6}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-7"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 6}
+						7
 					</a>
 				</sup>
 				. ESG considerations are now central to capital allocation, driven by
 				international climate commitments (such as the Paris Agreement
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 7}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-8"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 7}
+						8
 					</a>
 				</sup>
 				), growing investor interest, and the rise of sustainability-linked
@@ -130,10 +130,10 @@ export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
 				digital and green transformation through targeted incentives
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 8}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-9"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 8}
+						9
 					</a>
 				</sup>
 				.
@@ -147,11 +147,13 @@ export const IntroductionPage2: React.FC<IntroductionPage2Props> = ({
       pageNumber={pageNumber}
       components={{}}
       footnotes={showFootnotes ? [
-        "United Nations. (2015). Sustainable Development Goals. Retrieved from https://www.un.org/sustainabledevelopment/",
-        "United Nations. (2015). Paris Agreement. Retrieved from https://unfccc.int/process-and-meetings/the-paris-agreement/the-paris-agreement/",
-        "PwC. (2024). MSME Survey. Retrieved from https://www.pwc.com/"
+        "PwC Nigeria (2024) *PwC MSME Survey Report 2024*. Available at: <https://www.pwc.com/ng/en/assets/pdf/pwc-msme-survey-report-2024.pdf> (Accessed 3 August 2025)",
+        "World Bank (n.d.) *Doing business economy profile: Nigeria*. Available at: <https://archive.doingbusiness.org/en/data/exploreeconomies/nigeria> (Accessed 3 August 2025)",
+        "The United Nations Sustainable Development Goals adopted by all UN member states in 2015 comprises a global agenda to alleviate poverty and inequality, expand access to health and education, and spur economic growth and employment, while tackling climate change and working to preserve the world's habitats by 20230.",
+        "The Paris Agreement is a legally binding international treaty on climate change adopted in December 2015 under the United Nations Framework Convention on Climate Change (UNFCCC). Its central aim is to limit global warming to well below 2°C, preferably 1.5°C, above pre-industrial levels, through commitments by countries (Nationally Determined Contributions) to reduce greenhouse gas emissions and strengthen climate resilience.",
+        "PwC Nigeria (2024) *PwC MSME Survey Report 2024*. Available at: <https://www.pwc.com/ng/en/assets/pdf/pwc-msme-survey-report-2024.pdf> (Accessed 3 August 2025)"
       ] : undefined}
-      footnoteStart={footnoteStart}
+      footnoteStart={5}
       useColumns={true}
       width={width}
       height={height}

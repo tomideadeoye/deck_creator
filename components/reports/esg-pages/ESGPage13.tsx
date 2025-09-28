@@ -22,14 +22,22 @@ const defaultFootnotes = [
   'See recital 28 of the Sustainable Finance Disclosure Regulation'
 ];
 
-export const ESGPage13: React.FC<ESGPage13Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
-  const footnoteIndex = (index: number) => footnoteStart + index - 1;
-
+export const ESGPage13: React.FC<ESGPage13Props> = ({ pageNumber, footnoteStart = 56, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   return (
     <HybridPage
       pageNumber={pageNumber}
-      footnotes={showFootnotes ? footnotes : undefined}
-      footnoteStart={footnoteStart}
+      footnotes={showFootnotes ? [
+        'Exemptions to this application exist for financial advisers which employ fewer than three persons – however, they are required to consider and factor in sustainability risks in their advisory processes. See recital (6) of the Sustainability Finance Disclosure Regulation.',
+        'See Article 4 of the Sustainable Finance Disclosure Regulation.',
+        'See Articles 6 and 9 of the Sustainable Finance Disclosures Regulation',
+        'See Article 9 of the Taxonomy Regulation. These include (a) climate change mitigation; (b) climate change adaptation; (c) the sustainable use and protection of water and marine resources; (d) the transition to a circular economy; (e) pollution prevention and control; and (f) the protection and restoration of biodiversity and ecosystems',
+        'See Article 3 of the Taxonomy Regulation',
+        'See Article 5 of the Taxonomy Regulation',
+        'See Article 10 of the Taxonomy Regulation',
+        'See Article 16 of the Taxonomy Regulation',
+        'See recital 28 of the Sustainable Finance Disclosure Regulation'
+      ] : undefined}
+      footnoteStart={55}
       components={{}}
       width={width}
       height={height}

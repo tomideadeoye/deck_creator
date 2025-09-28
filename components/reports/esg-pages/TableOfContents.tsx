@@ -16,26 +16,19 @@ interface TOCItem {
 
 const tableOfContents: TOCItem[] = [
   { title: 'Introduction', page: 3 },
-  { title: 'Internal Barriers - Limited Awareness', page: 6 },
-  { title: 'Internal Barriers - Poor Reporting Capacity', page: 7 },
-  { title: 'Internal Barriers - Limited Staff and Tools', page: 8 },
-  { title: 'Internal Barriers - High Uncertainty', page: 9 },
-  { title: 'Internal Barriers - Short-term Survival Focus', page: 10 },
-  { title: 'External Barriers', page: 11 },
-  { title: 'ESG Supply Side Analysis', page: 12 },
-  { title: 'Governance: Demand-Side and Supply-Side Barriers', page: 13 },
-  { title: 'Industrialization and ESG Integration', page: 14 },
-  { title: 'Sustainability (ESG) Risks and Management Considerations', page: 15 },
-  { title: 'FIs Treatment of Financial Risk Categories', page: 16 },
-  { title: 'Sustainability Disclosures for the Financial Services Sector', page: 17 },
-  { title: 'Conclusion', page: 18 },
-  { title: 'Endnotes', page: 19 },
-  { title: 'Appendix', page: 21 },
-  { title: 'Contact Information', page: 22 },
+  { title: 'Internal Barriers', page: 6 },
+  { title: 'External Barriers', page: 9 },
+  { title: 'ESG Supply Side Analysis', page: 10 },
+  { title: 'Industrialization and ESG Integration', page: 11 },
+  { title: 'Governance', page: 12 },
+  { title: 'Sustainability Risks and Management', page: 13 },
+  { title: 'Financial Risk Categories', page: 14 },
+  { title: 'Sustainability Disclosures', page: 15 },
+  { title: 'Endnotes', page: 16 },
 ];
 
 interface TableOfContentsProps {
-  pageNumber?: number;
+  pageNumber: number;
 }
 
 export const TableOfContents: React.FC<TableOfContentsProps> = ({ pageNumber }) => {

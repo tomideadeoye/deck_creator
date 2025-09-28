@@ -1,10 +1,11 @@
 import React from 'react';
+import { HybridPage } from '../HybridPage';
 import { defaultFootnotes as mainFootnotes } from '../../../data/esgFootnotes';
 
-// Helper function to convert footnote text with markdown-style links to HTML
+// Helper function to convert footnote text with URLs to HTML links
 const convertFootnoteToHtml = (text: string): string => {
-  // Convert <url> to <a href="url">url</a>
-  return text.replace(/<([^>]+)>/g, (match, url) => {
+  // First, convert <url> to <a href="url">url</a> (markdown-style links)
+  let processedText = text.replace(/<([^>]+)>/g, (match, url) => {
     // Check if it's a URL (starts with http:// or https://)
     if (url.startsWith('http://') || url.startsWith('https://')) {
       // Truncate long URLs for display
@@ -12,11 +13,37 @@ const convertFootnoteToHtml = (text: string): string => {
       if (url.length > 125) {
         displayUrl = url.substring(0, 47) + '...';
       }
-      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 underline">${displayUrl}</a>`;
+      return `<a href='${url}' class='text-blue-600 hover:text-blue-800 underline'>${displayUrl}</a>`;
     }
     // If it's not a URL, keep the original format
     return match;
   });
+
+  // Then, convert plain URLs in "Available at:" patterns to links
+  processedText = processedText.replace(/(Available at:?\s*)(https?:\/\/[^\s]+)/g, (match, prefix, url) => {
+    // Truncate long URLs for display
+    let displayUrl = url;
+    if (url.length > 125) {
+      displayUrl = url.substring(0, 47) + '...';
+    }
+    return `${prefix}<a href='${url}' class='text-blue-600 hover:text-blue-800 underline'>${displayUrl}</a>`;
+  });
+
+  // Also convert standalone URLs that start with http:// or https://
+  processedText = processedText.replace(/(https?:\/\/[^\s]+)/g, (match, url) => {
+    // Skip if already converted
+    if (processedText.includes(`href='${url}'`)) {
+      return match;
+    }
+    // Truncate long URLs for display
+    let displayUrl = url;
+    if (url.length > 125) {
+      displayUrl = url.substring(0, 47) + '...';
+    }
+    return `<a href='${url}' class='text-blue-600 hover:text-blue-800 underline'>${displayUrl}</a>`;
+  });
+
+  return processedText;
 };
 
 interface EndnotesPageProps {
@@ -27,7 +54,7 @@ interface EndnotesPageProps {
   showHeading?: boolean;
 }
 
-export const EndnotesPage: React.FC<EndnotesPageProps> = ({ 
+export const EndnotesPage: React.FC<EndnotesPageProps> = ({
   pageNumber = 1,
   footnoteStart = 1,
   footnoteEnd,
@@ -36,9 +63,9 @@ export const EndnotesPage: React.FC<EndnotesPageProps> = ({
 }) => {
   // Determine which footnotes to display on this page
   const startIndex = startFromNote - 1;
-  const endIndex = footnoteEnd ? footnoteEnd : mainFootnotes.length;
+  const endIndex = footnoteEnd ?? mainFootnotes.length;
   const pageFootnotes = mainFootnotes.slice(startIndex, endIndex);
-  
+
   // Calculate the display number for each footnote
   const displayStartNumber = footnoteStart;
   const midpoint = Math.ceil(pageFootnotes.length / 2);
@@ -46,62 +73,36 @@ export const EndnotesPage: React.FC<EndnotesPageProps> = ({
   const rightColumnFootnotes = pageFootnotes.slice(midpoint);
 
   return (
-    <div className="relative bg-white border border-gray-200 mx-auto mb-4 shadow-sm w-[794px] h-[1123px] print:w-[794px] print:h-[1123px]">
-      {/* Content area */}
-      <div className="h-full flex flex-col items-center justify-start p-12 pt-12">
-        {showHeading && (
-          <h1 className="text-2xl font-bold mb-8 text-blue-600 text-center">Endnotes.</h1>
-        )}
-        
-        <div className="text-[12px] leading-relaxed grid grid-cols-2 gap-12">
-          {/* Left Column */}
-          <div className="space-y-2">
-            {leftColumnFootnotes.map((note, index) => {
-              const displayNumber = displayStartNumber + index;
-              const actualIndex = startIndex + index;
-              return (
-                <div key={`endnote-${actualIndex + 1}`}
-                     className="mb-2"
-                     id={`footnote-${displayNumber}`}>
-                  <div className="flex items-baseline">
-                    <sup className="whitespace-nowrap text-[9px] mr-1 leading-none">{displayNumber}</sup>
-                    <span
-                      className="break-words overflow-wrap-anywhere text-[9px] leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: convertFootnoteToHtml(note) }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          
-          {/* Right Column */}
-          <div className="space-y-2">
-            {rightColumnFootnotes.map((note, index) => {
-              const displayNumber = displayStartNumber + midpoint + index;
-              const actualIndex = startIndex + midpoint + index;
-              return (
-                <div key={`endnote-${actualIndex + 1}`}
-                     className="mb-2"
-                     id={`footnote-${displayNumber}`}>
-                  <div className="flex items-baseline">
-                    <sup className="whitespace-nowrap text-[9px] mr-1 leading-none">{displayNumber}</sup>
-                    <span
-                      className="break-words overflow-wrap-anywhere text-[9px] leading-relaxed"
-                      dangerouslySetInnerHTML={{ __html: convertFootnoteToHtml(note) }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+    <HybridPage
+      pageNumber={pageNumber}
+      components={{}}
+      useColumns={false}
+      width={794}
+      height={1123}
+    >
+      {showHeading && (
+        <h1 className="text-xl font-bold mb-6 text-blue-600 text-center">Endnotes.</h1>
+      )}
+
+      <div className="text-[8px] leading-tight columns-2 gap-6 h-full pb-8 column-fill-auto">
+        {pageFootnotes.map((note, index) => {
+          const displayNumber = displayStartNumber + index;
+          const actualIndex = startIndex + index;
+          return (
+            <div key={`endnote-${actualIndex + 1}`}
+                 className="mb-1 break-inside-avoid"
+                 id={`footnote-${displayNumber}`}>
+              <div className="flex items-baseline">
+                <sup className="whitespace-nowrap text-[7px] mr-0.5 leading-none">{displayNumber}</sup>
+                <span
+                  className="break-words overflow-wrap-anywhere text-[8px] leading-tight"
+                  dangerouslySetInnerHTML={{ __html: convertFootnoteToHtml(note) }}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
-      
-      {/* Page number */}
-      <div className="absolute bottom-6 mb-6 left-0 right-0 text-center text-sm text-gray-500 z-10">
-        {pageNumber}
-      </div>
-    </div>
+    </HybridPage>
   );
 };

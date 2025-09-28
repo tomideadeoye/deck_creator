@@ -1,18 +1,18 @@
-import React from 'react';
-import { HybridPage } from '../HybridPage';
-import { Badge, Card, CardContent } from '../../ui';
-import { Avatar, AvatarImage, AvatarFallback } from '../../ui/Avatar';
-import { reportData } from '../../../data';
-import { Contact } from '../../../types';
+import React from "react";
+import { HybridPage } from "../HybridPage";
+import { Badge, Card, CardContent } from "../../ui";
+import { Avatar, AvatarImage, AvatarFallback } from "../../ui/Avatar";
+import { reportData } from "../../../data";
+import { Contact } from "../../../types";
 
 interface CoverPageProps {
-  pageNumber?: number;
+	pageNumber?: number;
 }
 
 export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
-  const contacts = reportData.contacts || [];
+	const contacts = reportData.contacts || [];
 
-  return (
+	return (
 		<HybridPage pageNumber={pageNumber} useColumns={false} components={{}}>
 			<div className="relative w-full h-full flex flex-col justify-center items-center px-2">
 				{/* Background gradient overlay */}
@@ -74,9 +74,6 @@ export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
 						<div className="space-y-4">
 							{/* Authors */}
 							<div className="text-center">
-								<h3 className="text-lg font-semibold text-gray-700 mb-3 tracking-wide">
-									Research Team
-								</h3>
 								<div className="flex flex-wrap justify-center gap-4">
 									{contacts.map((contact: Contact) => (
 										<div
@@ -118,19 +115,14 @@ export const CoverPage: React.FC<CoverPageProps> = ({ pageNumber }) => {
 											</div>
 										</div>
 									))}
-								</div>
+								</div>	{/* Date and Organization */}
+							<p className="text-xs inline-block bg-gray-400 text-white p-2 m-8 rounded-full shadow-lg text-center mb-4 self-center font-bold">
+								September 2025
+							</p>
+						</div>
 							</div>
 
-							{/* Date and Organization */}
-							<div className="text-center space-y-5 mb-4">
-								<div className="inline-block bg-gray-400 text-white px-6 py-2 rounded-full shadow-lg">
-									<p className="text-lg  font-bold">September 2025</p>
-								</div>
-								<p className="text-sm text-gray-500 font-medium tracking-wide mb-4">
-									ESG Finance Research Report | Banwo & Ighodalo
-								</p>
-							</div>
-						</div>
+						
 					</CardContent>
 				</Card>
 			</div>

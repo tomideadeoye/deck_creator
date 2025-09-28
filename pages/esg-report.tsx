@@ -4,7 +4,6 @@ import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
 import { pdf } from "@react-pdf/renderer";
 import { EndnotesPage } from "../components/reports/esg-pages/EndnotesPage";
-import { ESGAppendix } from "../components/reports/esg-pages/ESGAppendix";
 import { Endpage } from "../components/reports/pages/EndPage";
 import { CoverPage } from "../components/reports/esg-pages/CoverPage";
 import {
@@ -26,7 +25,6 @@ import {
 import {
 	PDFGenerator,
 	ComponentRef,
-	PDFGenerationOptions,
 } from "../lib/pdfUtils";
 
 export default function HybridESGDemo() {
@@ -71,41 +69,6 @@ export default function HybridESGDemo() {
 		{ name: "endpage", ref: endpageRef as React.RefObject<HTMLDivElement> },
 	];
 
-	// Calculate cumulative footnote counts for proper sequential numbering
-	const getFootnoteStartForPage = (pageNumber: number): number => {
-		const footnoteCounts = {
-			3: 4,  // IntroductionPage: 4 footnotes
-			4: 3,  // IntroductionPage2: 3 footnotes
-			5: 0,  // IntroductionPage3: 0 footnotes
-			6: 12, // InternalBarriersPage1: 12 footnotes
-			7: 12, // InternalBarriersPage2: 12 footnotes
-			8: 12, // InternalBarriersPage3: 12 footnotes
-			9: 6,  // ExternalBarriersPage: 6 footnotes
-			10: 4, // ESGPage8: 4 footnotes
-			11: 3, // ESGPage9: 3 footnotes
-			12: 5, // ESGPage10: 5 footnotes
-			13: 4, // ESGPage11: 4 footnotes
-			14: 3, // ESGPage12: 3 footnotes
-			15: 6, // ESGPage13: 6 footnotes
-			16: 0, // EndnotesPage1: 0 footnotes (shows footnotes)
-			17: 0, // EndnotesPage2: 0 footnotes (shows footnotes)
-		};
-
-		let cumulativeStart = 1;
-		for (let i = 3; i < pageNumber; i++) {
-			cumulativeStart += footnoteCounts[i as keyof typeof footnoteCounts] || 0;
-		}
-		return cumulativeStart;
-	};
-
-	// Get total footnote count for endnotes pages
-	const getTotalFootnotes = (): number => {
-		const footnoteCounts = {
-			3: 4, 4: 3, 5: 0, 6: 12, 7: 12, 8: 12, 9: 6,
-			10: 4, 11: 3, 12: 5, 13: 4, 14: 3, 15: 6
-		};
-		return Object.values(footnoteCounts).reduce((sum, count) => sum + count, 0);
-	};
 
 	// Full report download functions using the utility
 	const downloadFullReportWithMethod = async (
@@ -241,6 +204,91 @@ export default function HybridESGDemo() {
 		} finally {
 			setIsGeneratingPDF(null);
 		}
+	};
+
+	const inlineStyles = (element: Element): void => {
+		// Only process HTMLElement (not SVGElement, etc.)
+		if (!(element instanceof HTMLElement)) {
+			// Still process children for other element types
+			const children = element.children;
+			for (let i = 0; i < children.length; i++) {
+				inlineStyles(children[i]);
+			}
+			return;
+		}
+
+		const computedStyle = window.getComputedStyle(element);
+		let styleString = '';
+
+		// Get all computed styles
+		for (let i = 0; i < computedStyle.length; i++) {
+			const property = computedStyle[i];
+			const value = computedStyle.getPropertyValue(property);
+			if (value && value !== 'none' && value !== 'auto' && value !== 'normal') {
+				styleString += `${property}:${value};`;
+			}
+		}
+
+		// Apply inline styles
+		element.style.cssText = styleString;
+
+		// Remove Tailwind classes
+		element.className = '';
+
+		// Recursively process children
+		const children = element.children;
+		for (let i = 0; i < children.length; i++) {
+			inlineStyles(children[i]);
+		}
+	};
+
+	const exportComponentHTML = (ref: React.RefObject<HTMLDivElement>, filename: string) => {
+		if (!ref.current) return;
+
+		// Clone the element to avoid modifying the original
+		const clonedElement = ref.current.cloneNode(true) as HTMLElement;
+
+		// Inline all styles
+		inlineStyles(clonedElement);
+
+		// Create complete HTML document
+		const htmlContent = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	   <meta charset="UTF-8">
+	   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	   <title>${filename.replace('.html', '')}</title>
+	   <style>
+	       body {
+	           margin: 0;
+	           padding: 20px;
+	           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	       }
+	       .page-container {
+	           max-width: 794px;
+	           margin: 0 auto;
+	           box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	       }
+	   </style>
+</head>
+<body>
+	   <div class="page-container">
+	       ${clonedElement.outerHTML}
+	   </div>
+</body>
+</html>`;
+
+		const blob = new Blob([htmlContent], { type: 'text/html' });
+		const url = URL.createObjectURL(blob);
+
+		const link = document.createElement('a');
+		link.href = url;
+		link.download = filename;
+		document.body.appendChild(link);
+		link.click();
+		document.body.removeChild(link);
+		URL.revokeObjectURL(url);
 	};
 
 	const downloadWithReactPDF = async (
@@ -505,6 +553,12 @@ export default function HybridESGDemo() {
 									? "Generating..."
 									: "⚛️ @react-pdf/renderer"}
 							</button>
+							<button
+								onClick={() => exportComponentHTML(coverRef as React.RefObject<HTMLDivElement>, "cover-page.html")}
+								className="w-full px-3 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-600"
+							>
+								📄 Export HTML
+							</button>
 						</div>
 					</div>
 					{/* Table of Contents */}
@@ -557,6 +611,12 @@ export default function HybridESGDemo() {
 								{isGeneratingPDF === "Table of Contents-rpdf"
 									? "Generating..."
 									: "⚛️ @react-pdf/renderer"}
+							</button>
+							<button
+								onClick={() => exportComponentHTML(tocRef as React.RefObject<HTMLDivElement>, "table-of-contents.html")}
+								className="w-full px-3 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-600"
+							>
+								📄 Export HTML
 							</button>
 							{/* Show more components... */}
 							<div className="bg-gray-200 p-4 rounded-lg border shadow-sm">
@@ -620,6 +680,12 @@ export default function HybridESGDemo() {
 								{isGeneratingPDF === "Introduction 1-rpdf"
 									? "Generating..."
 									: "⚛️ @react-pdf/renderer"}
+							</button>
+							<button
+								onClick={() => exportComponentHTML(intro1Ref as React.RefObject<HTMLDivElement>, "introduction-1.html")}
+								className="w-full px-3 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-600"
+							>
+								📄 Export HTML
 							</button>
 						</div>
 					</div>
@@ -883,7 +949,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(3)} // Footnotes 1-4
 						/>
 					</div>
 					<div ref={intro2Ref}>
@@ -892,7 +957,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(4)} // Footnotes 5-7
 						/>
 					</div>
 					<div ref={intro3Ref}>
@@ -901,7 +965,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(5)} // No footnotes, but sets up for next page
 						/>
 					</div>
 					<div ref={internal1Ref}>
@@ -910,25 +973,21 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(6)} // Footnotes 8-19
 						/>
 					</div>
 					<div ref={internal2Ref}>
-						<InternalBarriersPage2
-							pageNumber={7}
-							width={794}
-							height={1123}
-							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(7)} // Footnotes 20-31
-						/>
-					</div>
+					 <InternalBarriersPage2
+					  pageNumber={7}
+					  width={794}
+					  height={1123}
+					  							showFootnotes={showFootnotes}
+					  						/>					</div>
 					<div ref={internal3Ref}>
 						<InternalBarriersPage3
 							pageNumber={8}
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(8)} // Footnotes 32-43
 						/>
 					</div>
 					<div ref={externalRef}>
@@ -937,7 +996,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(9)} // Footnotes 44-49
 						/>
 					</div>
 					<div ref={esg8Ref}>
@@ -946,7 +1004,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(10)} // Footnotes 50-53
 						/>
 					</div>
 					<div ref={esg9Ref}>
@@ -955,7 +1012,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(11)} // Footnotes 54-56
 						/>
 					</div>
 					<div ref={esg10Ref}>
@@ -964,7 +1020,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(12)} // Footnotes 57-61
 						/>
 					</div>
 					<div ref={esg11Ref}>
@@ -973,7 +1028,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(13)} // Footnotes 62-65
 						/>
 					</div>
 					<div ref={esg12Ref}>
@@ -982,7 +1036,6 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(14)} // Footnotes 66-68
 						/>
 					</div>
 					<div ref={esg13Ref}>
@@ -991,14 +1044,13 @@ export default function HybridESGDemo() {
 							width={794}
 							height={1123}
 							showFootnotes={showFootnotes}
-							footnoteStart={getFootnoteStartForPage(15)} // Footnotes 69-74
 						/>
 					</div>
 					<div ref={endnotes1Ref}>
 						<EndnotesPage
 							pageNumber={16}
 							footnoteStart={1}
-							footnoteEnd={37}
+							footnoteEnd={45}
 							startFromNote={1}
 							showHeading={true}
 						/>
@@ -1006,9 +1058,9 @@ export default function HybridESGDemo() {
 					<div ref={endnotes2Ref}>
 						<EndnotesPage
 							pageNumber={17}
-							footnoteStart={38}
-							footnoteEnd={74}
-							startFromNote={38}
+							footnoteStart={46}
+							footnoteEnd={63}
+							startFromNote={28}
 							showHeading={false}
 						/>
 					</div>

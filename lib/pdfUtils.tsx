@@ -1,7 +1,8 @@
 import generatePDF from 'react-to-pdf';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
-import { Document, Page, Text, View, pdf } from '@react-pdf/renderer';
+import { Document, Page, Text, View, Image, pdf } from '@react-pdf/renderer';
+import { Html } from 'react-pdf-html';
 
 // Types for our PDF generation system
 export interface PDFGenerationOptions {
@@ -197,74 +198,138 @@ export class PDFGenerator {
     pdf.save(filename);
   }
 
-  // Method 3: @react-pdf/renderer with content extraction
+
+  // Method 3: @react-pdf/renderer with react-pdf-html for perfect fidelity
   static createReactPDFDocument(element: HTMLElement, title: string) {
-    const extractContent = (el: HTMLElement): any[] => {
-      const children: any[] = [];
+    // Extract HTML content with computed styles
+    const extractStyledHTML = (el: HTMLElement): string => {
+      // Get computed styles and convert to inline styles
+      const computedStyle = window.getComputedStyle(el);
+      const inlineStyles: { [key: string]: string } = {};
 
-      Array.from(el.children).forEach((child, index) => {
+      // Font properties
+      if (computedStyle.fontSize) inlineStyles.fontSize = computedStyle.fontSize;
+      if (computedStyle.fontWeight && computedStyle.fontWeight !== 'normal') inlineStyles.fontWeight = computedStyle.fontWeight;
+      if (computedStyle.fontStyle === 'italic') inlineStyles.fontStyle = 'italic';
+      if (computedStyle.textAlign !== 'start') inlineStyles.textAlign = computedStyle.textAlign;
+
+      // Color properties
+      if (computedStyle.color) inlineStyles.color = computedStyle.color;
+      if (computedStyle.backgroundColor && computedStyle.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+        inlineStyles.backgroundColor = computedStyle.backgroundColor;
+      }
+
+      // Spacing properties
+      if (computedStyle.marginTop && computedStyle.marginTop !== '0px') inlineStyles.marginTop = computedStyle.marginTop;
+      if (computedStyle.marginBottom && computedStyle.marginBottom !== '0px') inlineStyles.marginBottom = computedStyle.marginBottom;
+      if (computedStyle.marginLeft && computedStyle.marginLeft !== '0px') inlineStyles.marginLeft = computedStyle.marginLeft;
+      if (computedStyle.marginRight && computedStyle.marginRight !== '0px') inlineStyles.marginRight = computedStyle.marginRight;
+      if (computedStyle.paddingTop && computedStyle.paddingTop !== '0px') inlineStyles.paddingTop = computedStyle.paddingTop;
+      if (computedStyle.paddingBottom && computedStyle.paddingBottom !== '0px') inlineStyles.paddingBottom = computedStyle.paddingBottom;
+      if (computedStyle.paddingLeft && computedStyle.paddingLeft !== '0px') inlineStyles.paddingLeft = computedStyle.paddingLeft;
+      if (computedStyle.paddingRight && computedStyle.paddingRight !== '0px') inlineStyles.paddingRight = computedStyle.paddingRight;
+
+      // Border properties
+      if (computedStyle.borderTopWidth && computedStyle.borderTopWidth !== '0px') {
+        inlineStyles.borderTop = `${computedStyle.borderTopWidth} ${computedStyle.borderTopStyle} ${computedStyle.borderTopColor}`;
+      }
+
+      // Size properties
+      if (computedStyle.width && computedStyle.width !== 'auto') inlineStyles.width = computedStyle.width;
+      if (computedStyle.height && computedStyle.height !== 'auto') inlineStyles.height = computedStyle.height;
+
+      // Flexbox properties
+      if (computedStyle.display === 'flex') {
+        inlineStyles.display = 'flex';
+        if (computedStyle.flexDirection) inlineStyles.flexDirection = computedStyle.flexDirection;
+        if (computedStyle.justifyContent) inlineStyles.justifyContent = computedStyle.justifyContent;
+        if (computedStyle.alignItems) inlineStyles.alignItems = computedStyle.alignItems;
+      }
+
+      // Convert styles object to inline style string
+      const styleString = Object.entries(inlineStyles)
+        .map(([key, value]) => `${key.replace(/([A-Z])/g, '-$1').toLowerCase()}:${value}`)
+        .join(';');
+
+      // Clone element and apply inline styles
+      const clonedElement = el.cloneNode(true) as HTMLElement;
+
+      // Remove problematic elements
+      const scriptsAndStyles = clonedElement.querySelectorAll('script, style, link');
+      scriptsAndStyles.forEach(el => el.remove());
+
+      // Apply inline styles
+      if (styleString) {
+        clonedElement.style.cssText = styleString;
+      }
+
+      // Process children recursively
+      Array.from(clonedElement.children).forEach(child => {
         const childElement = child as HTMLElement;
-
-        // Skip scripts and styles
-        if (childElement.tagName === 'SCRIPT' || childElement.tagName === 'STYLE') {
-          return;
-        }
-
-        const textContent = childElement.textContent?.trim() || '';
-
-        if (childElement.tagName === 'H1') {
-          children.push(
-            <Text key={index} style={{ fontSize: 24, fontWeight: 'bold', marginBottom: 12, color: '#1e40af' }}>
-              {textContent}
-            </Text>
-          );
-        } else if (childElement.tagName === 'H2') {
-          children.push(
-            <Text key={index} style={{ fontSize: 20, fontWeight: 'bold', marginBottom: 10, marginTop: 8, color: '#1e40af' }}>
-              {textContent}
-            </Text>
-          );
-        } else if (childElement.tagName === 'H3' || childElement.tagName === 'H4') {
-          children.push(
-            <Text key={index} style={{ fontSize: 16, fontWeight: 'bold', marginBottom: 8, marginTop: 6, color: '#1e40af' }}>
-              {textContent}
-            </Text>
-          );
-        } else if (childElement.tagName === 'P') {
-          children.push(
-            <Text key={index} style={{ fontSize: 12, lineHeight: 1.6, marginBottom: 8 }}>
-              {textContent}
-            </Text>
-          );
-        } else if (childElement.classList.contains('grid') || childElement.classList.contains('flex')) {
-          if (textContent) {
-            children.push(
-              <Text key={index} style={{ fontSize: 12, marginBottom: 8, fontStyle: 'italic' }}>
-                [{textContent.substring(0, 100)}{textContent.length > 100 ? '...' : ''}]
-              </Text>
-            );
-          }
-        } else if (textContent) {
-          children.push(
-            <Text key={index} style={{ fontSize: 10, marginBottom: 4 }}>
-              {textContent}
-            </Text>
-          );
-        }
+        const childHTML = extractStyledHTML(childElement);
+        childElement.outerHTML = childHTML;
       });
 
-      return children;
+      return clonedElement.outerHTML;
     };
+
+    // Get the styled HTML
+    const styledHTML = extractStyledHTML(element);
+
+    // Inject Tailwind CSS
+    const tailwindCSS = `
+      <style>
+        .text-blue-600 { color: #2563eb; }
+        .text-blue-800 { color: #1e40af; }
+        .font-bold { font-weight: bold; }
+        .underline { text-decoration: underline; }
+        .text-lg { font-size: 18px; }
+        .text-sm { font-size: 14px; }
+        .text-xs { font-size: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mt-4 { margin-top: 16px; }
+        .mt-6 { margin-top: 24px; }
+        .mt-8 { margin-top: 32px; }
+        .p-4 { padding: 16px; }
+        .p-6 { padding: 24px; }
+        .p-8 { padding: 32px; }
+        .bg-white { background-color: #ffffff; }
+        .bg-gray-50 { background-color: #f9fafb; }
+        .border { border: 1px solid #d1d5db; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .rounded { border-radius: 4px; }
+        .rounded-lg { border-radius: 8px; }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .items-center { align-items: center; }
+        .space-y-1 > * + * { margin-top: 4px; }
+        .space-y-2 > * + * { margin-top: 8px; }
+        .space-x-2 > * + * { margin-left: 8px; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .leading-tight { line-height: 1.25; }
+        .leading-normal { line-height: 1.5; }
+        .whitespace-nowrap { white-space: nowrap; }
+        .break-words { word-wrap: break-word; }
+        .overflow-wrap-anywhere { overflow-wrap: anywhere; }
+      </style>
+    `;
+
+    const htmlContent = tailwindCSS + styledHTML;
 
     return () => (
       <Document>
         <Page size="A4" style={{ padding: 20, backgroundColor: '#ffffff' }}>
-          <View style={{ marginBottom: 10 }}>
-            <Text style={{ fontSize: 18, fontWeight: 'bold', marginBottom: 15, color: '#1e40af', textAlign: 'center' }}>
-              {title}
-            </Text>
-            <View style={{ borderBottom: '2px solid #1e40af', marginBottom: 15 }} />
-            {extractContent(element)}
+          <View style={{ flex: 1 }}>
+            <Html stylesheet={[]} resetStyles>{htmlContent}</Html>
           </View>
         </Page>
       </Document>
@@ -283,9 +348,9 @@ export class PDFGenerator {
       // Clone element to avoid modifying original
       const clonedElement = element.current.cloneNode(true) as HTMLElement;
 
-      // Remove problematic elements
-      const scriptsAndStyles = clonedElement.querySelectorAll('script, style');
-      scriptsAndStyles.forEach(el => el.remove());
+      // Remove problematic elements but keep styles for react-pdf-html
+      const scripts = clonedElement.querySelectorAll('script');
+      scripts.forEach(el => el.remove());
 
       const MyDocument = this.createReactPDFDocument(clonedElement, title);
       const blob = await pdf(<MyDocument />).toBlob();

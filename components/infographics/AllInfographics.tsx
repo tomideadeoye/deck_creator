@@ -8,7 +8,6 @@ import { AwarenessToActionChasm } from './AwarenessToActionChasm';
 import { DataDeficiencyCycle } from './DataDeficiencyCycle';
 import { FundingIceberg } from './FundingIceberg';
 import { EsgRiskRipple } from './EsgRiskRipple';
-import { PillarsOfRisk } from './PillarsOfRisk';
 import { DataChallengeStack } from './DataChallengeStack';
 import { DisclosureMaturityMeter } from './DisclosureMaturityMeter';
 
@@ -36,7 +35,6 @@ export const AllInfographics: React.FC = () => {
           <DataDeficiencyCycle />
           <FundingIceberg />
           <EsgRiskRipple />
-          <PillarsOfRisk />
           <DataChallengeStack />
           <DisclosureMaturityMeter />
 

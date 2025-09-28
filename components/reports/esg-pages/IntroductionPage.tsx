@@ -1,7 +1,7 @@
 import React from 'react';
 import { HybridPage } from '../HybridPage';
-import { Card, CardContent } from '../../ui';
 import { IntroductionSection } from '../ESGDashboard';
+import { defaultFootnotes } from '../../../data/esgFootnotes';
 
 interface IntroductionPageProps {
   pageNumber: number;
@@ -36,30 +36,30 @@ export const IntroductionPage: React.FC<IntroductionPageProps> = ({
 				contribute over 50% of global GDP
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-1"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart}
+						1
 					</a>
 				</sup>
 				. The impact is even more pronounced in Africa, where they represent
 				over 90% of all businesses and provide nearly 80% of total employment
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 1}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-2"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 1}
+						2
 					</a>
 				</sup>
 				. In Nigeria, SMEs account for 96% of all businesses, contribute 48% to
 				national GDP, and employ about half of the country's workforce
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 2}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-3"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 2}
+						3
 					</a>
 				</sup>
 				.
@@ -76,10 +76,10 @@ export const IntroductionPage: React.FC<IntroductionPageProps> = ({
 				₦70,000
 				<sup>
 					<a
-						href={`#footnote-${footnoteStart + 3}`}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-4"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteStart + 3}
+						4
 					</a>
 				</sup>{" "}
 				has not been widely adopted in the SME sector due to affordability
@@ -107,16 +107,7 @@ export const IntroductionPage: React.FC<IntroductionPageProps> = ({
       key={`introduction-${pageNumber}`}
       pageNumber={pageNumber}
       components={{}}
-      footnotes={showFootnotes ? [
-        "World Bank. (2020). Small and Medium Enterprises (SMEs) Finance. Retrieved from https://www.worldbank.org/",
-        "African Development Bank. (2019). African Economic Outlook. Retrieved from https://www.afdb.org/",
-        "Central Bank of Nigeria. (2021). Annual Report of the Nigerian Economy. Retrieved from https://www.cbn.gov.ng/",
-        "Nigeria.gov.ng. (2024). National Minimum Wage Review. Retrieved from https://nigeria.gov.ng/",
-        "PwC. (2023). MSME Survey. Retrieved from https://www.pwc.com/",
-        "United Nations. (2015). Sustainable Development Goals. Retrieved from https://www.un.org/sustainabledevelopment/",
-        "United Nations. (2015). Paris Agreement. Retrieved from https://unfccc.int/process-and-meetings/the-paris-agreement/the-paris-agreement/",
-        "PwC. (2024). MSME Survey. Retrieved from https://www.pwc.com/"
-      ] : undefined}
+      footnotes={showFootnotes ? defaultFootnotes.slice(0, 4) : undefined}
       footnoteStart={footnoteStart}
       useColumns={true}
       width={width}

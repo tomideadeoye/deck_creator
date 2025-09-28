@@ -11,23 +11,19 @@ interface ESGPage10Props {
 }
 
 const defaultFootnotes = [
-  'Nigeria maintains strict laws against economic and financial crimes superintended by the primary financial intelligence authority, the Nigerian Financial Intelligence Unit and the Economic and Financial Crimes Commission, through a slew of legislation including the Nigeria Financial Intelligence Unit Act 2018, the Economic and Financial Crimes Commission (Establishment) Act, 2004Money Laundering (Prevention and Prohibition) Act 2022, Terrorism Prevention and Prohibition Act 2022, and the Corrupt Practices and Other Related Offences Act, 2003.',
-  'See paragraph 108 of the EBA Report.',
-  'See paragraph 131 of the EBA Report.',
-  'See paragraph 135 of the EBA Report.',
-  'See paragraph 359 of the EBA Report',
-  'See paragraphs 373 to 376 of the EBA Report.'
+   "See paragraph 86 of the EBA Report.",
+   "Nigeria maintains strict laws against economic and financial crimes superintended by the primary financial intelligence authority, the Nigerian Financial Intelligence Unit and the Economic and Financial Crimes Commission, through a slew of legislation including the Nigeria Financial Intelligence Unit Act 2018, the Economic and Financial Crimes Commission (Establishment) Act, 2004Money Laundering (Prevention and Prohibition) Act 2022, Terrorism Prevention and Prohibition Act 2022, and the Corrupt Practices and Other Related Offences Act, 2003.",
+   "See paragraph 108 of the EBA Report.",
+   "See paragraph 131 of the EBA Report.",
+   "See paragraph 135 of the EBA Report."
 ];
 
-export const ESGPage10: React.FC<ESGPage10Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
-  const footnoteLink = (num: number) => `#footnote-${num}`;
-  const footnoteIndex = (index: number) => footnoteStart + index - 1;
-
+export const ESGPage10: React.FC<ESGPage10Props> = ({ pageNumber, footnoteStart = 36, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   return (
 		<HybridPage
 			pageNumber={pageNumber}
-			footnotes={showFootnotes ? footnotes : undefined}
-			footnoteStart={footnoteStart}
+			footnotes={showFootnotes ? defaultFootnotes : undefined}
+			footnoteStart={36}
 			components={{}}
 			width={width}
 			height={height}
@@ -37,31 +33,16 @@ export const ESGPage10: React.FC<ESGPage10Props> = ({ pageNumber, footnoteStart 
 			<p className="mb-4">
 				Governance factors affect the transparency, integrity, and long-term
 				sustainability of counterparties. Weak governance undermines financial
-				performance and increases FI exposure
+				performance and increases FI exposure{" "}
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(1))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-36"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(1)}
+						36
 					</a>
 				</sup>
-				. Common drivers include poor internal controls, inadequate financial
-				reporting, lack of board independence, and corruption. Nigerian SMEs
-				face heightened governance risks due to informality, weak disclosure
-				practices, and limited oversight capacity. Failures in corporate
-				governance can escalate into broader reputational crises, especially
-				since economic crim such as bribery, corruption, or money laundering
-				scandals attract regulatory and market sanctions
-				<sup>
-					<a
-						href={footnoteLink(footnoteIndex(2))}
-						className="text-blue-600 hover:text-blue-800"
-					>
-						{footnoteIndex(2)}
-					</a>
-				</sup>
-				.
+				{" "}. Common drivers include poor internal controls, inadequate financial reporting, lack of board independence, and corruption. Nigerian SMEs face heightened governance risks due to informality, weak disclosure practices, and limited oversight capacity. Failures in corporate governance can escalate into broader reputational crises, especially since economic crim such as bribery, corruption, or money laundering scandals attract regulatory and market sanctions<sup><a href="#footnote-37" className="text-blue-600 hover:text-blue-600">37</a></sup>.
 			</p>{" "}
 			<h4 className="font-semibold mb-2">Litigation (Liability) Risk</h4>
 			<p className="mb-4">
@@ -99,13 +80,13 @@ export const ESGPage10: React.FC<ESGPage10Props> = ({ pageNumber, footnoteStart 
 			<p className="mb-4">
 				According to the EBA Report, three main approaches are used in assessing
 				ESG risks – the portfolio alignment method, the risk framework method,
-				and the exposure method
+				and the exposure method{" "}
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(3))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-38"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(3)}
+						38
 					</a>
 				</sup>
 				. Of these, the exposure method is regarded as the most practical. It
@@ -113,26 +94,26 @@ export const ESGPage10: React.FC<ESGPage10Props> = ({ pageNumber, footnoteStart 
 				and covers all three aspects of ESG. This method evaluates the ESG
 				attributes of a counterparty or exposure at company level, calibrated by
 				granular sectoral characteristics, and the results are then used to
-				complement the standard assessment of financial risk categories
+				complement the standard assessment of financial risk categories{" "}
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(4))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-39"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(4)}
+						39
 					</a>
 				</sup>
 				. Methodologies employed under this approach include ESG ratings
 				provided by specialised rating agencies, ESG evaluations from credit
 				rating agencies, ESG evaluation models developed in-house by banks for,
 				and ESG scoring models created by asset managers or public data
-				providers
+				providers{" "}
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(5))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-40"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(5)}
+						40
 					</a>
 				</sup>
 				. However, as noted in the demand-side section above, SMEs frequently

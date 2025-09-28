@@ -11,21 +11,23 @@ interface ESGPage8Props {
 }
 
 const defaultFootnotes = [
-  'G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)',
-  'G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)',
-  'For example, Regulation (EU) 2019/2088 (the "**Sustainable Finance Disclosure Regulation**" or "**SFDR**") lays down harmonised transparency rules for FMPs and their professional advisers on how they integrate ESG factors into their investment decisions and financial advice and on their overall and product-related sustainability ambition.',
-  'See recital 12 of the SFDR, by which FMPs and their advisers are expected to specify in their policies how they integrate sustainability risks that might have a relevant material negative impact on the financial return of an investment or advice.'
+  "For example, Regulation (EU) 2019/2088 (the \"Sustainable Finance Disclosure Regulation\" or \"SFDR\") lays down harmonised transparency rules for FMPs and their professional advisers on how they integrate ESG factors into their investment decisions and financial advice and on their overall and product-related sustainability ambition.",
+  "See recital 12 of the SFDR, by which FMPs and their advisers are expected to specify in their policies how they integrate sustainability risks that might have a relevant material negative impact on the financial return of an investment or advice.",
+  "See paragraph 32 of the European Banking Authority Report on Management and Supervision of ESG Risks for Credit Institutions and Investment Firms (EBA/REP/2021/18) (the \"EBA Report\"), which defines ESG Risks as risks of any negative financial impact on an FI stemming from the current or prospective impact of ESG factors on its counterparties or invested assets.",
+  "The FI is vulnerable to external shocks within an ESG context. Where the counterparty/borrower is affected by an of the ESG drivers it affects the counterparty's risk profile ais transmitted to the FI's balance sheet. See 34 of the EBA Report."
 ];
 
-export const ESGPage8: React.FC<ESGPage8Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
-  const footnoteLink = (num: number) => `#footnote-${num}`;
-  const footnoteIndex = (index: number) => footnoteStart + index - 1;
-
+export const ESGPage8: React.FC<ESGPage8Props> = ({ pageNumber, footnoteStart = 28, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   return (
 		<HybridPage
 			pageNumber={pageNumber}
-			footnotes={showFootnotes ? footnotes : undefined}
-			footnoteStart={footnoteStart}
+			footnotes={showFootnotes ? [
+        "For example, Regulation (EU) 2019/2088 (the \"Sustainable Finance Disclosure Regulation\" or \"SFDR\") lays down harmonised transparency rules for FMPs and their professional advisers on how they integrate ESG factors into their investment decisions and financial advice and on their overall and product-related sustainability ambition.",
+        "See recital 12 of the SFDR, by which FMPs and their advisers are expected to specify in their policies how they integrate sustainability risks that might have a relevant material negative impact on the financial return of an investment or advice.",
+        "See paragraph 32 of the European Banking Authority Report on Management and Supervision of ESG Risks for Credit Institutions and Investment Firms (EBA/REP/2021/18) (the \"EBA Report\"), which defines ESG Risks as risks of any negative financial impact on an FI stemming from the current or prospective impact of ESG factors on its counterparties or invested assets.",
+        "The FI is vulnerable to external shocks within an ESG context. Where the counterparty/borrower is affected by an of the ESG drivers it affects the counterparty's risk profile ais transmitted to the FI's balance sheet. See 34 of the EBA Report."
+      ] : undefined}
+			footnoteStart={28}
 			components={{}}
 			width={width}
 			height={height}
@@ -36,28 +38,10 @@ export const ESGPage8: React.FC<ESGPage8Props> = ({ pageNumber, footnoteStart = 
 				Guidance on sustainable finance is often scattered, leaving SMEs to
 				navigate a confusing patchwork of standards and disclosure requirements.
 				The OECD notes that SMEs urgently need better frameworks and tools to
-				bridge sustainability data gaps when seeking finance
-				<sup>
-					<a
-						href={footnoteLink(footnoteIndex(1))}
-						className="text-blue-600 hover:text-blue-800"
-					>
-						{footnoteIndex(1)}
-					</a>
-				</sup>
-				. In practice, each lender or donor often demands different disclosures,
+				bridge sustainability data gaps when seeking finance. In practice, each lender or donor often demands different disclosures,
 				creating an "information overload" paradox: SMEs simultaneously lack
 				awareness of relevant ESG finance tools yet face an overwhelming flood
-				of disparate requirements
-				<sup>
-					<a
-						href={footnoteLink(footnoteIndex(2))}
-						className="text-blue-600 hover:text-blue-800"
-					>
-						{footnoteIndex(2)}
-					</a>
-				</sup>
-				. This leads to paralysis or misdirected efforts, or outright
+				of disparate requirements. This leads to paralysis or misdirected efforts, or outright
 				disengagement. A centralized, harmonized guidance system is therefore
 				essential. This could take the form of a national portal or advisory hub
 				that consolidates requirements, offers standardised templates, and
@@ -108,13 +92,13 @@ export const ESGPage8: React.FC<ESGPage8Props> = ({ pageNumber, footnoteStart = 
 				including, sustainability risk assessments before making investments;
 				(ii) integrate sustainability considerations into investment
 				decision-making and governance; and (iii) provide pre-contractual and
-				ongoing disclosures to investors{" "}
+				ongoing disclosures to investors
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(3))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-28"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(3)}
+						28
 					</a>
 				</sup>
 				.

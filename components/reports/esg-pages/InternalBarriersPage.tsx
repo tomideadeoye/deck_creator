@@ -15,7 +15,7 @@ interface InternalBarriersPageProps {
 
 export const InternalBarriersPage1: React.FC<InternalBarriersPageProps> = ({
   pageNumber,
-  footnoteStart = 1,
+  footnoteStart = 10,
   width = 794,
   height = 1123,
   showFootnotes = true
@@ -28,18 +28,9 @@ export const InternalBarriersPage1: React.FC<InternalBarriersPageProps> = ({
 			footnotes={
 				showFootnotes
 					? [
-							"World Bank. (2020). Small and Medium Enterprises (SMEs) Finance. Retrieved from https://www.worldbank.org/",
-							"African Development Bank. (2019). African Economic Outlook. Retrieved from https://www.afdb.org/",
-							"Central Bank of Nigeria. (2021). Annual Report of the Nigerian Economy. Retrieved from https://www.cbn.gov.ng/",
-							"Nigeria.gov.ng. (2024). National Minimum Wage Review. Retrieved from https://nigeria.gov.ng/",
-							"Nigeria Industrial Revolution Plan (NIRP) 2014-2020. Federal Ministry of Industry, Trade and Investment.",
-							"Nigerian Bureau of Statistics. (2023). Manufacturing Sector Performance Report.",
-							"United Nations Environment Programme. (2022). Industrial Pollution in Nigeria: A Regional Assessment.",
-							"International Labour Organization. (2021). Working Conditions in Nigerian Manufacturing Sector.",
-							"Financial Reporting Council of Nigeria. (2023). ESG Implementation Guidelines for Nigerian Companies.",
-							"PwC Nigeria. (2024). MSME Survey: Challenges and Opportunities in the Nigerian Economy.",
-							"OECD. (2023). SME Policy Index: Eastern Partner Countries 2023.",
-							"World Economic Forum. (2025). Global Risks Report 2025.",
+							"OECD (2022) Financing SMEs for sustainability. Page 43 – Information and awareness-related barriers. Available at:  <https://www.oecd.org/content/dam/oecd/en/publications/reports/2022/12/financing-smes-for-sustainability_19414952/a5e94d92-en.pdf> (Accessed 3 August 2025)",
+							"World Economic Forum (2025) *Fast-tracking SME sustainability could accelerate global climate targets and unlock economic value*. <https://www.weforum.org/press/2025/06/fast-tracking-sme-sustainability-could-accelerate-global-climate-targets-and-unlock-economic-value-says-new-report/> (Accessed 3 August 2025)",
+							"IFRS Foundation (n.d.) *Nigeria – Jurisdictional Profile*. <https://www.ifrs.org/content/dam/ifrs/publications/sustainability-jurisdictions/pdf-profiles/nigeria-ifrs-profile.pdf> (Accessed 3 August 2025)"
 					  ]
 					: undefined
 			}
@@ -102,13 +93,40 @@ export const InternalBarriersPage1: React.FC<InternalBarriersPageProps> = ({
 				Many SMEs remain unaware of ESG-linked finance and its associated
 				reporting requirements. This knowledge gap extends to critical concepts
 				such as ESG metrics, climate risk disclosures, and performance-based
-				loan covenants. A 2023 global survey revealed that while 83% of SMEs
+				loan covenants.
+				<sup>
+					<a
+						href="#footnote-10"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						10
+					</a>
+				</sup>{" "}
+				A 2023 global survey revealed that while 83% of SMEs
 				recognise the importance of sustainability, only 8% actually report on
 				sustainability issues, underscoring the gap between recognition and
-				practical integration. In Nigeria, "insufficient awareness" is
+				practical integration.
+				<sup>
+					<a
+						href="#footnote-11"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						11
+					</a>
+				</sup>{" "}
+				In Nigeria, insufficient awareness is
 				consistently cited as a key reason for limited sustainability reporting,
 				with many SMEs lacking the necessary knowledge and resources to track
-				and disclose their ESG performance. To address this, initiatives led by
+				and disclose their ESG performance.
+				<sup>
+					<a
+						href="#footnote-12"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						12
+					</a>
+				</sup>{" "}
+				To address this, initiatives led by
 				organizations such as the UN Global Compact Network Nigeria, in
 				collaboration with the Financial Reporting Council of Nigeria (FRC) and
 				Integrity Organisation, have introduced guidelines such as the Small and
@@ -121,7 +139,7 @@ export const InternalBarriersPage1: React.FC<InternalBarriersPageProps> = ({
 
 export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
   pageNumber,
-  footnoteStart = 1,
+  footnoteStart = 13,
   width = 794,
   height = 1123,
   showFootnotes = true
@@ -134,18 +152,11 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 			footnotes={
 				showFootnotes
 					? [
-							"World Bank. (2020). Small and Medium Enterprises (SMEs) Finance. Retrieved from https://www.worldbank.org/",
-							"African Development Bank. (2019). African Economic Outlook. Retrieved from https://www.afdb.org/",
-							"Central Bank of Nigeria. (2021). Annual Report of the Nigerian Economy. Retrieved from https://www.cbn.gov.ng/",
-							"Nigeria.gov.ng. (2024). National Minimum Wage Review. Retrieved from https://nigeria.gov.ng/",
-							"Nigeria Industrial Revolution Plan (NIRP) 2014-2020. Federal Ministry of Industry, Trade and Investment.",
-							"Nigerian Bureau of Statistics. (2023). Manufacturing Sector Performance Report.",
-							"United Nations Environment Programme. (2022). Industrial Pollution in Nigeria: A Regional Assessment.",
-							"International Labour Organization. (2021). Working Conditions in Nigerian Manufacturing Sector.",
-							"Financial Reporting Council of Nigeria. (2023). ESG Implementation Guidelines for Nigerian Companies.",
-							"PwC Nigeria. (2024). MSME Survey: Challenges and Opportunities in the Nigerian Economy.",
-							"OECD. (2023). SME Policy Index: Eastern Partner Countries 2023.",
-							"World Economic Forum. (2025). Global Risks Report 2025.",
+							"G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)",
+							"G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)",
+							"For example, Regulation (EU) 2019/2088 (the \"**Sustainable Finance Disclosure Regulation**\" or \"**SFDR**\") lays down harmonised transparency rules for FMPs and their professional advisers on how they integrate ESG factors into their investment decisions and financial advice and on their overall and product-related sustainability ambition.",
+							"See recital 12 of the SFDR, by which FMPs and their advisers are expected to specify in their policies how they integrate sustainability risks that might have a relevant material negative impact on the financial return of an investment or advice.",
+							"Hogan Lovells (n.d.) *Are SMEs Being Excluded from Sustainable Finance?* Available at: <https://www.hoganlovells.com/en/publications/are-smes-being-excluded-from-sustainable-finance> (Accessed 3 August 2025)"
 					  ]
 					: undefined
 			}
@@ -159,7 +170,16 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 				Few small firms have the systems required to track non-financial
 				performance. A global study revealed that only about 9% of SMEs operate
 				formal sustainability-reporting programmes, largely due to constraints
-				of time, expertise, and budget. Without baseline data on emissions,
+				of time, expertise, and budget.
+				<sup>
+					<a
+						href="#footnote-13"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						13
+					</a>
+				</sup>{" "}
+				Without baseline data on emissions,
 				water use, waste generation, employee metrics, or governance practices,
 				SMEs are unable to meet the minimum entry requirements for green bonds,
 				sustainability-linked loans, or climate funds.
@@ -169,10 +189,28 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 			<p className="mb-4">
 				In Nigeria, this gap is even more pronounced. A 2023 industry study
 				concluded that "the vast majority of SMEs do not collect or manage any
-				form of ESG-related data." Reported challenges include (a) lack of
+				form of ESG-related data."
+				<sup>
+					<a
+						href="#footnote-14"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						14
+					</a>
+				</sup>{" "}
+				Reported challenges include (a) lack of
 				consistent and reliable data on ESG metrics; (b) difficulty in measuring
 				and quantifying social and environmental impacts; and (c) financial and
-				resource constraints. The informal nature of many Nigerian SMEs further
+				resource constraints.
+				<sup>
+					<a
+						href="#footnote-15"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						15
+					</a>
+				</sup>{" "}
+				The informal nature of many Nigerian SMEs further
 				exacerbates this issue, with some lacking even basic financial records.
 				This creates a vicious cycle: data gaps hinder reporting, poor reporting
 				limits access to sustainable finance, and lack of financing prevents
@@ -183,6 +221,14 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 				and fragmentation of current reporting regimes also highlight the need
 				for simplified, standardized, and interoperable reporting frameworks
 				tailored specifically for SMEs.
+				<sup>
+					<a
+						href="#footnote-16"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						16
+					</a>
+				</sup>
 			</p>
 			
 			<h4 className="font-semibold mb-2">Limited Staff and Tools:</h4>
@@ -192,7 +238,16 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 				tools, making the collection and verification of ESG indicators
 				difficult. Reports indicate that the vast majority of SMEs neither
 				employ sustainability experts nor use automated systems, which prevents
-				them from responding effectively to lenders' data requests. As a result,
+				them from responding effectively to lenders' data requests.
+				<sup>
+					<a
+						href="#footnote-17"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						17
+					</a>
+				</sup>{" "}
+				As a result,
 				they struggle to produce the disclosures necessary for banks or
 				investors to assess sustainability performance, conduct due diligence,
 				or structure performance-based pricing. Addressing this requires two
@@ -215,7 +270,7 @@ export const InternalBarriersPage2: React.FC<InternalBarriersPageProps> = ({
 
 export const InternalBarriersPage3: React.FC<InternalBarriersPageProps> = ({
   pageNumber,
-  footnoteStart = 1,
+  footnoteStart = 17,
   width = 794,
   height = 1123,
   showFootnotes = true
@@ -228,18 +283,12 @@ export const InternalBarriersPage3: React.FC<InternalBarriersPageProps> = ({
 			footnotes={
 				showFootnotes
 					? [
-							"World Bank. (2020). Small and Medium Enterprises (SMEs) Finance. Retrieved from https://www.worldbank.org/",
-							"African Development Bank. (2019). African Economic Outlook. Retrieved from https://www.afdb.org/",
-							"Central Bank of Nigeria. (2021). Annual Report of the Nigerian Economy. Retrieved from https://www.cbn.gov.ng/",
-							"Nigeria.gov.ng. (2024). National Minimum Wage Review. Retrieved from https://nigeria.gov.ng/",
-							"Nigeria Industrial Revolution Plan (NIRP) 2014-2020. Federal Ministry of Industry, Trade and Investment.",
-							"Nigerian Bureau of Statistics. (2023). Manufacturing Sector Performance Report.",
-							"United Nations Environment Programme. (2022). Industrial Pollution in Nigeria: A Regional Assessment.",
-							"International Labour Organization. (2021). Working Conditions in Nigerian Manufacturing Sector.",
-							"Financial Reporting Council of Nigeria. (2023). ESG Implementation Guidelines for Nigerian Companies.",
-							"PwC Nigeria. (2024). MSME Survey: Challenges and Opportunities in the Nigerian Economy.",
-							"OECD. (2023). SME Policy Index: Eastern Partner Countries 2023.",
-							"World Economic Forum. (2025). Global Risks Report 2025.",
+							"See paragraph 86 of the EBA Report.",
+							"G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)",
+							"G20 Sustainable Finance Working Group & OECD (2024) *Implementing Sustainability Reporting that Works for SMEs*. Available at: <https://g20sfwg.org/wp-content/uploads/2024/06/P3-G20-SFWG-OECD-Implementing-sustainability-reporting-that-works-for-SMEs.pdf> (Accessed 3 August 2025)",
+							"For example, Regulation (EU) 2019/2088 (the \"**Sustainable Finance Disclosure Regulation**\" or \"**SFDR**\") lays down harmonised transparency rules for FMPs and their professional advisers on how they integrate ESG factors into their investment decisions and financial advice and on their overall and product-related sustainability ambition.",
+							"See recital 12 of the SFDR, by which FMPs and their advisers are expected to specify in their policies how they integrate sustainability risks that might have a relevant material negative impact on the financial return of an investment or advice.",
+							"Sage (2024) *Unlocking Sustainable Finance for SMEs: COP29 Report*. Available at: <https://www.sage.com/en-gb/-/media/files/company/documents/pdf/sustainability-and-society/2024-reports/unlocking-sustainable-finance-for-smes-report-cop-29-final.pdf> (Accessed 3 August 2025)"
 					  ]
 					: undefined
 			}
@@ -263,34 +312,39 @@ export const InternalBarriersPage3: React.FC<InternalBarriersPageProps> = ({
 				SMEs also operate in highly volatile markets characterised by policy
 				shifts and economic instability, which the OECD identifies as "one of
 				the greatest barriers" for SMEs in pursuing green initiatives
-				{showFootnotes && (
-					<sup>
-						<a
-							href={`#footnote-${footnoteStart + 10}`}
-							className="text-blue-600 hover:text-blue-800"
-						>
-							{footnoteStart + 10}
-						</a>
-					</sup>
-				)}
+				<sup>
+					<a
+						href="#footnote-18"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						18
+					</a>
+				</sup>
 				. SMEs often hesitate to invest in sustainability due to concerns about
 				uncertain returns or future regulatory changes. A 2025 World Economic
 				Forum (WEF) report found that 47% of manufacturing SMEs cited "policy
 				uncertainty" as a significant barrier
-				{showFootnotes && (
-					<sup>
-						<a
-							href={`#footnote-${footnoteStart + 11}`}
-							className="text-blue-600 hover:text-blue-800"
-						>
-							{footnoteStart + 11}
-						</a>
-					</sup>
-				)}
+				<sup>
+					<a
+						href="#footnote-19"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						19
+					</a>
+				</sup>
 				. While Nigeria has endorsed the adoption of ISSB's IFRS S1 and S2
 				standards with mandatory ESG disclosures from 2028, the phased
 				implementation implies a period of voluntary adoption where clarity may
-				still be developing . Broader macroeconomic developments such as fuel
+				still be developing
+				<sup>
+					<a
+						href="#footnote-20"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						20
+					</a>
+				</sup>
+				. Broader macroeconomic developments such as fuel
 				subsidy removals and exchange rate reforms, further contribute to
 				instability, undermining SMEs' ability for long-term planning, including
 				sustainability investments. This "regulatory lag" fosters a
@@ -326,18 +380,25 @@ export const InternalBarriersPage3: React.FC<InternalBarriersPageProps> = ({
 				2024 in Nigeria found "inadequate access to finance" as the number one
 				challenge for 35% of businesses, while over 50% reported falling sales
 				due to high prices and weak consumer spending power
-				{showFootnotes && (
-					<sup>
-						<a
-							href={`#footnote-${footnoteStart + 9}`}
-							className="text-blue-600 hover:text-blue-800"
-						>
-							{footnoteStart + 9}
-						</a>
-					</sup>
-				)}
+				<sup>
+					<a
+						href="#footnote-21"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						21
+					</a>
+				</sup>
 				. Other reports highlight additional pressures such as "obtaining
-				finance, finding customers and infrastructure deficits" . These factors
+				finance, finding customers and infrastructure deficits"
+				<sup>
+					<a
+						href="#footnote-22"
+						className="text-blue-600 hover:text-blue-600"
+					>
+						22
+					</a>
+				</sup>
+				. These factors
 				directly explain why short-term cashflow and immediate survival dominate
 				SME priorities.
 			</p>

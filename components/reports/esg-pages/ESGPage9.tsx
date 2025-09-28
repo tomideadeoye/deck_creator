@@ -20,15 +20,20 @@ const defaultFootnotes = [
   'See paragraph 86 of the EBA Report.'
 ];
 
-export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 1, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
-  const footnoteLink = (num: number) => `#footnote-${num}`;
-  const footnoteIndex = (index: number) => footnoteStart + index - 1;
-
+export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 29, footnotes = defaultFootnotes, width = 794, height = 1123, showFootnotes = true }) => {
   return (
 		<HybridPage
 			pageNumber={pageNumber}
-			footnotes={showFootnotes ? footnotes : undefined}
-			footnoteStart={footnoteStart}
+			footnotes={showFootnotes ? [
+        "See paragraph 32 of the European Banking Authority Report on Management and Supervision of ESG Risks for Credit Institutions and Investment Firms (EBA/REP/2021/18) (the \"**EBA Report**\"), which defines ESG Risks as risks of any negative financial impact on an FI stemming from the current or prospective impact of ESG factors on its counterparties or invested assets.",
+        "See 34 of the EBA Report.",
+        "See paragraph 48 of the EBA Report.",
+        "See paragraph 67 of the EBA Report.",
+        "See paragraph 77 of the EBA Report.",
+        "See paragraph 76 of the EBA Report. See also \"European Pillar of Social Rights\" which lists 20 principles towards fair and inclusive employment opportunities and social rights and affairs.",
+        "See paragraph 86 of the EBA Report."
+      ] : undefined}
+			footnoteStart={29}
 			components={{}}
 			width={width}
 			height={height}
@@ -48,10 +53,10 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 				financing institutions
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(1))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-29"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(1)}
+						29
 					</a>
 				</sup>
 				.
@@ -68,10 +73,10 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 				and invested assets
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(2))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-30"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(2)}
+						30
 					</a>
 				</sup>{" "}
 				through channels such as: (a) reduced profitability and cashflow of
@@ -81,10 +86,10 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 				investor confidence (reputational damage)
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(3))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-31"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(3)}
+						31
 					</a>
 				</sup>
 				.
@@ -115,10 +120,10 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 				to a sustainable economy)
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(4))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-32"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(4)}
+						32
 					</a>
 				</sup>
 				.
@@ -140,10 +145,10 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 					of collateral and lead to stranded assets
 					<sup>
 						<a
-							href={footnoteLink(footnoteIndex(5))}
-							className="text-blue-600 hover:text-blue-800"
+							href="#footnote-33"
+							className="text-blue-600 hover:text-blue-600"
 						>
-							{footnoteIndex(5)}
+							33
 						</a>
 					</sup>
 					.
@@ -157,20 +162,20 @@ export const ESGPage9: React.FC<ESGPage9Props> = ({ pageNumber, footnoteStart = 
 				their workforce, communities, and consumers
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(6))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-34"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(6)}
+						34
 					</a>
 				</sup>
 				. Key issues include labour rights, diversity and inclusion, working
 				conditions, and access to essential services
 				<sup>
 					<a
-						href={footnoteLink(footnoteIndex(7))}
-						className="text-blue-600 hover:text-blue-800"
+						href="#footnote-35"
+						className="text-blue-600 hover:text-blue-600"
 					>
-						{footnoteIndex(7)}
+						35
 					</a>
 				</sup>
 				. Further, violations of labour rights or community relations can
